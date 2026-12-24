@@ -11,6 +11,7 @@ together is in [ARCHITECTURE.md](ARCHITECTURE.md).
   show photos or replace any other app; phone and contacts belong in a separate
   Senior app. A pull request that adds a feature will most likely be declined;
   one that removes complexity is welcome.
+- **No internet**, except to update the Senior Kit apps (`Updater`).
 - **No dependencies.** Plain Java against the Android platform APIs. No
   AndroidX, Kotlin, Compose or third-party libraries. `testImplementation` of
   JUnit is the only exception.
@@ -48,7 +49,7 @@ gitignored `local.properties` containing `sdk.dir=/path/to/Android/Sdk`.
 
 Unit tests carry the weight; device testing is kept minimal.
 
-    ./gradlew test        # JVM unit tests (HomeCodec, Pages, Paging, Order, WidgetRows, BatteryState, Palette, IconColor, IconShape, NavLock, Backup, LauncherBackup, Flashlight)
+    ./gradlew test        # JVM unit tests (HomeCodec, Pages, Paging, Order, WidgetRows, BatteryState, Palette, IconColor, IconShape, NavLock, Backup, LauncherBackup, Flashlight, Release, UpdateRules)
     ./gradlew lint
     scripts/smoke.sh      # on a device or emulator: becomes Home, shows charging, pages
 
@@ -86,6 +87,12 @@ build is unsigned; debug builds and tests are unaffected.
    changed for them, in plain words, in English and German. Technical detail
    (signing, checksums, internals) stays in this file and in ARCHITECTURE.md;
    the same goes for the README.
+
+Settings → Updates offers **full releases only**, in every Senior Kit app: a
+pre-release reaches nobody by itself. It expects the tag `v<version>` and the
+asset name above, and installs automatically three days after publishing; a bad
+release has to be deleted or turned into a pre-release before that. A new
+signing key would need a new certificate in `KitApp` first.
 
 ### Release certificate
 

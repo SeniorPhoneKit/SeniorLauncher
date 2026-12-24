@@ -3,7 +3,8 @@
 Package `app.phueber.seniorlauncher`. A home screen that only launches: its tiles
 open other apps, it hosts other apps' home-screen widgets
 (`AppWidgetHost`), and a built-in notifications card shows new messages
-that open in their own app. Nothing else happens inside it. Phone and contacts are a
+that open in their own app. The helper can also let it update the Senior Kit
+apps (see "Updates"). Nothing else happens inside it. Phone and contacts are a
 separate app, not part of this one.
 
 ## Requirements
@@ -29,7 +30,7 @@ separate app, not part of this one.
 | `PageDots` | Swipe mode's page dots under the tiles; for TalkBack "Page 2 of 3" with Next page / Previous page actions. |
 | `PageLayout` | A fixed `Pages.ROWS` x `Pages.COLUMNS` grid that always fills its space; places children by row, column and span. Reports the cell size after layout. |
 | `BatteryView` | The battery box: percent plus a word. On battery a light green gauge fills it up to the charge; low is solid red; charging is solid blue and full solid green, both with a lightning bolt (charging and full differ by colour, not only by word). |
-| `HelperActivity` | Base of the five helper screens: applies the theme, closes the screen when locked and rebuilds it in a new theme, on resume and at once while in front (it watches the store). |
+| `HelperActivity` | Base of the six helper screens: applies the theme, closes the screen when locked and rebuilds it in a new theme, on resume and at once while in front (it watches the store). |
 | `AppsActivity` | Every launchable app with an "Add" / "On home ✓" toggle. The only way to put an app on the home screen; taking one off asks first. Closes itself when locked. |
 | `WidgetsActivity` | Places widgets (bind, optional configure, store), resizes them (size buttons on each placed card) and removes them. Lists them grouped by app with previews, a size badge (small/wide) and a search over widget and app names. Offers the notifications card ("Messages") first, and manages it once placed (access, apps, size, tap, remove). |
 | `NotificationCard` | The notifications card on home: entries newest first (icon, app · time in words, sender, text), "and N more messages" when they do not fit, or a setup line with one button for the helper. Live while attached. |
@@ -42,7 +43,14 @@ separate app, not part of this one.
 | `IconColor` | Pure: an icon's main colour for Colourful tiles, made readable under white text. Unit tested. |
 | `IconShape` | Pure: the icon styles (Round, As designed) and the Round geometry: adaptive layers at 108/72, whether a legacy icon is already a disc, where a legacy icon goes in its disc. Unit tested. |
 | `RoundIcon` | Every app icon on every screen goes through `RoundIcon.of`: as it is (As designed) or as a filled circle (Round), see "Icons". Caches a legacy icon's measurement per app. |
-| `SettingsActivity` | Lock (choose a PIN), colours, app icons, turn pages, arrange home screen, choose home app (with its steps while this is not the home app), phone settings, backup (save/load this app's or all Senior apps' settings). Closes itself when locked. |
+| `SettingsActivity` | Lock (choose a PIN), colours, app icons, turn pages, arrange home screen, choose home app (with its steps while this is not the home app), phone settings, updates (naming those that wait), backup (save/load this app's or all Senior apps' settings). Closes itself when locked. |
+| `UpdatesActivity` | The helper's Updates screen: per kit app the installed and newest version, Update / Install, Update all, Check now, Automatic updates on or off. Draws what `Updater` knows and lends it a place for Android's question. Closes itself when locked. See "Updates". |
+| `Updater` | Asks GitHub, downloads, checks the APK, hands it to `PackageInstaller` and waits for the result; reads what is going on on the phone. One task at a time on its own thread; the only code that uses the internet. |
+| `UpdateJob` | The daily job for automatic updates. |
+| `UpdateResult`, `Replaced` | Receivers: Android's word on an install, for `Updater`; and after this app itself was updated, back to its home screen. |
+| `KitApp` | Pure: the five apps in update order, their packages, repositories and pinned signing certificates. |
+| `Release` | Pure: GitHub's answer to a release, strictly read, and comparing versions. Unit tested. |
+| `UpdateRules` | Pure: when an app must not be updated, when a release is old enough to install unasked, which APK is accepted, and whether Android will ask. Unit tested. |
 | `Steps` | "How? Show the steps" and the card it opens (a dialog on `dialogCard`, in the chosen theme): numbered steps (string arrays, in the words Android shows), notes for other phones, the setup action itself, and Back, which only closes the card (the system Back too), so the helper returns to the screen it came from. The screens keep one short line per task; the full steps only on demand. The same in every Senior app. Used for choosing the home app (Settings, only while this is not the home app) and notification access (Widgets, while missing; with App info for "Allow restricted settings" on Android 13+). Not on the home-screen card itself: a card of one row has no room for a second button. Helper-facing, so the card, its buttons and the "How? Show the steps" trigger use normal Android sizes (16sp text, 20sp bold title, 48dp buttons, 44dp trigger; named `HELPER_*` constants in `Steps`), not the big senior sizes of `Ui`, which every senior screen keeps. |
 | `SettingsBackup` | Saves and restores the launcher's settings, and every Senior app's through its `BackupProvider`; builds the result texts. Off the main thread. |
 | `LauncherBackup` | Pure: the launcher's settings to and from the backup's map, and the restore plan (apps that are here, widgets reused by provider or listed to add again, ids to free). Unit tested. |
@@ -545,8 +553,71 @@ for itself, and the launcher can do all of them in one file.
   file picker, and a restore replaces only after a question; a command
   would need a second, fixed storage path for a rare task.
 
+## Updates
+
+Settings → Updates installs new versions of the five Senior Kit apps
+(`KitApp`) from their GitHub releases, and missing ones at a tap.
+
+- **Source.** `api.github.com/repos/SeniorPhoneKit/<app>/releases/latest`,
+  which leaves out drafts and pre-releases; `Release` checks both flags again.
+  **A pre-release is never offered**, so a version meant for everybody has to
+  be a full release. HTTPS, no token, a fixed User-Agent (Java's own names the
+  phone's model). Without a token GitHub answers 60 questions an hour per
+  internet address; a check needs five.
+- **What is installed.** The APK must be named and hosted as our releases are,
+  have the announced size and GitHub's SHA-256 (when given), the app's package,
+  a higher version code and exactly one signer, whose certificate is the one
+  pinned in `KitApp`. Else it is refused. The file lives in the cache and is
+  deleted afterwards either way.
+- **When Android asks.** The rules are those of
+  `SessionParams.setRequireUserAction`; `UpdateRules.silent` predicts them,
+  and `Updater` copes when Android decides otherwise.
+  - Android 8 to 11: always.
+  - Android 12 and newer: not when this app is the *installer of record* (it
+    installed the app's present version), or updates itself, and the APK's
+    target SDK is high enough: 29 (Android 12), 30 (13), 31 (14), 33 (15),
+    34 (16), 35 (17). **The kit's target SDK has to keep up with that.** So an
+    app that came from a browser asks once. On Android 14+ an update owner,
+    if an app has one, counts instead of the installer.
+  - A new install always asks. So does everything until the helper has allowed
+    this app to install apps. Uninstalling this app makes Android forget the
+    installer of record: every app asks once more.
+- **Never in front of the senior.** The question is started from the visible
+  Updates screen only and while unlocked; locked under an open question
+  (automation, SeniorNav's pattern), the screen comes back on top, closes, and
+  the install is dropped. Automatic runs never show it: what would ask is not
+  even downloaded and is named under Settings → Updates.
+- **Automatic runs** (`UpdateJob`, off by default): daily, unmetered network,
+  battery not low, device idle. Before every single install: the screen is
+  off and nothing is in the way (`UpdateRules.block`). An update ends the app,
+  so there is none during a call or ringing (`AudioManager.getMode`) or while
+  any app plays an alarm (active playback with `USAGE_ALARM`); none of
+  SeniorAlert within 30 minutes of the next alarm clock
+  (`AlarmManager.getNextAlarmClock`); none of SeniorLight while the torch is
+  on. All of that can be read without a permission. Not covered: on Android 12
+  with exact alarms denied, SeniorAlert's alarms are no alarm clocks and
+  cannot be seen; it re-arms them after the update. The block, but not the
+  screen, applies to the helper's own taps too.
+- **Three days' wait.** An automatic install takes only releases at least
+  three days old: Android cannot go back to an older version, so a bad release
+  needs time to be noticed and removed. A tap on Update does not wait.
+- **This app last.** Its update ends the process and with it the run. While a
+  home app is being replaced Android shows another one and stays there;
+  `Replaced` brings ours back, which Android allows the chosen home app.
+- **What survives.** Tested on Android 15: this app stays the home app, keeps
+  "may install apps" and its job; SeniorPhone stays the phone app; SeniorNav's
+  service is on again by itself, its bar is gone only for a moment;
+  SeniorAlert's alarms stay set.
+- **Not in the backup.** Automatic updates stay off on a new phone, where the
+  helper has to allow installing first anyway. No automation command either.
+
 ## Permissions
 
+- `INTERNET`: updates only (`Updater`); `ACCESS_NETWORK_STATE`: a job that
+  waits for Wi-Fi needs it on Android 14+.
+- `REQUEST_INSTALL_PACKAGES`, `UPDATE_PACKAGES_WITHOUT_USER_ACTION`: installing
+  updates, and doing so without a question where Android allows it. The first
+  works only once the helper has also switched it on in the phone's settings.
 - `QUERY_ALL_PACKAGES`: a launcher has to see every app. This is the
   documented use case for it.
 - No permission is needed for widgets. Binding goes through the system's own
