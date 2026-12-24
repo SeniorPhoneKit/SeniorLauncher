@@ -145,8 +145,9 @@ Needs Android 8.0 or newer.
   Android 11 and older Android asks every time, so updates wait for you:
   Settings then says **Update waiting**.
 
-**Internet:** this app goes online only for these updates: when you tap a
-button there, or once a day with Automatic updates on. It asks GitHub, where
+**Internet:** the app works without internet. Only the update feature goes
+online, if you use it: when you tap a button there, or once a day with
+Automatic updates on. It asks GitHub, where
 the Senior Kit apps are published, and sends nothing about the phone or the
 person. As with any website, GitHub sees the internet address. Before
 installing, it checks that a file is the genuine app.
@@ -326,9 +327,9 @@ Benötigt Android 8.0 oder neuer.
   12 ohne Frage. Bis Android 11 fragt Android jedes Mal, deshalb warten
   Updates auf Sie: In den Einstellungen steht dann **Update wartet**.
 
-**Internet:** Diese App geht nur für diese Updates online: wenn Sie dort auf
-eine Taste tippen, oder einmal am Tag bei eingeschalteten automatischen
-Updates. Sie fragt GitHub, wo die Senior-Kit-Apps veröffentlicht werden, und
+**Internet:** Die App funktioniert ohne Internet. Nur die Update-Funktion geht
+online, wenn Sie sie nutzen: wenn Sie dort auf eine Taste tippen, oder einmal am
+Tag bei eingeschalteten automatischen Updates. Sie fragt GitHub, wo die Senior-Kit-Apps veröffentlicht werden, und
 sendet nichts über das Telefon oder die Person. Wie bei jeder Website sieht
 GitHub die Internet-Adresse. Vor dem Installieren prüft sie, ob eine Datei die
 echte App ist.
