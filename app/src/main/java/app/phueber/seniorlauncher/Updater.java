@@ -404,7 +404,9 @@ final class Updater {
                 // Mutable: Android adds the result to it. Explicit, to a receiver nobody else can reach.
                 int flags = PendingIntent.FLAG_UPDATE_CURRENT
                         | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? PendingIntent.FLAG_MUTABLE : 0);
-                s.commit(PendingIntent.getBroadcast(c, id, new Intent(c, UpdateResult.class), flags).getIntentSender());
+                // Foreground: the helper is waiting, and after a restart the other queue is minutes long.
+                Intent to = new Intent(c, UpdateResult.class).addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
+                s.commit(PendingIntent.getBroadcast(c, id, to, flags).getIntentSender());
             }
             while (true) {
                 Intent answer = answer(c, answers);
