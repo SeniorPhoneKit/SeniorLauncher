@@ -38,6 +38,13 @@ public class UpdateRulesTest {
         assertEquals(UpdateRules.Block.NONE, block(KitApp.PHONE, false, false, 0, true));
     }
 
+    @Test public void aFreshReleaseIsNotInstalledUnasked() {
+        assertFalse(UpdateRules.ripe(NOW, NOW));
+        assertFalse(UpdateRules.ripe(NOW, NOW + UpdateRules.RIPE_MS - 1));
+        assertTrue(UpdateRules.ripe(NOW, NOW + UpdateRules.RIPE_MS));
+        assertFalse("wrong clock", UpdateRules.ripe(NOW + 1000, NOW));
+    }
+
     @Test public void onlyTheRightApkIsAccepted() {
         KitApp a = KitApp.PHONE;
         assertTrue(UpdateRules.accept(a, a.pkg, a.certificate, 5, 4));

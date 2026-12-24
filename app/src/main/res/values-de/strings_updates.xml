@@ -19,6 +19,7 @@
     <string name="updates_installing">Wird installiert …</string>
     <string name="updates_done">Fertig.</string>
     <string name="updates_waiting">Braucht Ihre Bestätigung: Tippen Sie auf „Aktualisieren“.</string>
+    <string name="updates_new">Ganz neu: installiert sich nach drei Tagen selbst, oder tippen Sie auf „Aktualisieren“.</string>
     <string name="updates_not_confirmed">Nicht installiert: Es wurde nicht bestätigt.</string>
     <string name="updates_failed">Android konnte es nicht installieren.</string>
     <string name="updates_refused">Abgelehnt: Die Datei ist nicht die echte App.</string>
@@ -30,5 +31,10 @@
     <string name="updates_alarm">Nicht jetzt: Ein Wecker klingelt oder klingelt bald.</string>
     <string name="updates_light_on">Nicht, solange die Taschenlampe an ist.</string>
 
+    <string name="updates_auto">Automatische Updates</string>
+    <string name="updates_auto_on">Ein</string>
+    <string name="updates_auto_off">Aus</string>
+    <string name="updates_auto_explain">Einmal am Tag im WLAN, während das Telefon nicht benutzt wird, drei Tage nach dem Erscheinen. Was Android bestätigt haben möchte, wartet hier.</string>
+    <string name="updates_auto_explain_old">Sucht einmal am Tag im WLAN. Diese Android-Version möchte jedes Update bestätigt haben, deshalb warten sie hier.</string>
     <string name="updates_source">Updates kommen von den Senior-Kit-Seiten auf GitHub. Über dieses Telefon wird nichts gesendet.</string>
 </resources>

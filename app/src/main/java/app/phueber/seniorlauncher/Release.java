@@ -1,5 +1,7 @@
 package app.phueber.seniorlauncher;
 
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
 import java.util.Map;
 
 /**
@@ -16,12 +18,15 @@ final class Release {
     final long size;
     /** Lower-case hex, or null when GitHub gave none. */
     final String sha256;
+    /** When it was published. */
+    final long published;
 
-    private Release(String version, String url, long size, String sha256) {
+    private Release(String version, String url, long size, String sha256, long published) {
         this.version = version;
         this.url = url;
         this.size = size;
         this.sha256 = sha256;
+        this.published = published;
     }
 
     /** The release in GitHub's answer, or null if it is not a full release of this app with its APK. */
@@ -34,6 +39,7 @@ final class Release {
             String version = tag.substring(1);
             String name = app.repo + "-" + version + ".apk";
             String url = "https://github.com/SeniorPhoneKit/" + app.repo + "/releases/download/" + tag + "/" + name;
+            long published = Instant.parse(Backup.string(r, "published_at", "")).toEpochMilli();
             for (Object o : Backup.list(r, "assets")) {
                 Map<String, Object> a = Backup.object(o, "asset");
                 if (!name.equals(a.get("name"))) continue;
@@ -47,10 +53,10 @@ final class Release {
                     if (!digest.matches("sha256:[0-9a-f]{64}")) return null;
                     digest = digest.substring("sha256:".length());
                 }
-                return new Release(version, url, size, digest);
+                return new Release(version, url, size, digest, published);
             }
             return null;
-        } catch (Json.Malformed | Backup.Failure e) {
+        } catch (Json.Malformed | Backup.Failure | DateTimeParseException e) {
             return null;
         }
     }

@@ -10,7 +10,7 @@ import org.junit.Test;
 public class ReleaseTest {
     private static final String HEX = "67c7f90ca8be6a98d8d0bb3d378d17bdc9e1ececb1e025cb2c34ce6185e03ed8";
     /** GitHub's answer, cut to what matters plus some fields we ignore. */
-    private static final String GOOD = "{\"id\":455553787,\"author\":{\"login\":\"x\"},\"tag_name\":\"v0.0.3\","
+    private static final String GOOD = "{\"id\":455553787,\"author\":{\"login\":\"x\"},\"tag_name\":\"v0.0.3\",\"published_at\":\"2026-11-23T14:41:43Z\","
             + "\"draft\":false,\"immutable\":false,\"prerelease\":false,\"assets\":["
             + "{\"name\":\"notes.txt\",\"size\":5},"
             + "{\"name\":\"SeniorLight-0.0.3.apk\",\"state\":\"uploaded\",\"size\":21936,\"digest\":\"sha256:" + HEX
@@ -25,6 +25,7 @@ public class ReleaseTest {
         assertEquals("0.0.3", r.version);
         assertEquals(21936, r.size);
         assertEquals(HEX, r.sha256);
+        assertEquals(1795444903000L, r.published);
         assertTrue(r.url.endsWith("/v0.0.3/SeniorLight-0.0.3.apk"));
     }
 
@@ -55,7 +56,7 @@ public class ReleaseTest {
     }
 
     @Test public void malformedAnswersAreNone() {
-        for (String s : new String[] {null, "", "<html>", "[]", "{}", "{\"message\":\"API rate limit exceeded\"}",
+        for (String s : new String[] {GOOD.replace("2026-11-23T", "yesterday"), null, "", "<html>", "[]", "{}", "{\"message\":\"API rate limit exceeded\"}",
                 GOOD.replace("v0.0.3\",", "nightly\","), GOOD.replace("\"assets\":[", "\"assets\":7,\"x\":["),
                 GOOD.substring(0, 200)}) {
             assertNull(s, light(s));

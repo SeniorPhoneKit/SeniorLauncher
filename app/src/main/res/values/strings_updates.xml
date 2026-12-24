@@ -21,6 +21,7 @@
     <string name="updates_installing">Installing …</string>
     <string name="updates_done">Done.</string>
     <string name="updates_waiting">Needs your confirmation: tap Update.</string>
+    <string name="updates_new">Brand new: installs itself after three days, or tap Update.</string>
     <string name="updates_not_confirmed">Not installed: it was not confirmed.</string>
     <string name="updates_failed">Android could not install it.</string>
     <string name="updates_refused">Refused: the file is not the genuine app.</string>
@@ -32,5 +33,10 @@
     <string name="updates_alarm">Not now: an alarm is ringing or due soon.</string>
     <string name="updates_light_on">Not while the flashlight is on.</string>
 
+    <string name="updates_auto">Automatic updates</string>
+    <string name="updates_auto_on">On</string>
+    <string name="updates_auto_off">Off</string>
+    <string name="updates_auto_explain">Once a day on Wi-Fi, while the phone is not in use, three days after a release. What Android wants confirmed waits here.</string>
+    <string name="updates_auto_explain_old">Looks once a day on Wi-Fi. This Android version wants every update confirmed, so they wait here.</string>
     <string name="updates_source">Updates come from the Senior Kit pages on GitHub. Nothing about this phone is sent.</string>
 </resources>

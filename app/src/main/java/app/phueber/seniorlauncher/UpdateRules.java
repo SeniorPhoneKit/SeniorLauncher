@@ -8,6 +8,9 @@ final class UpdateRules {
     /** No update of the alarm app this close before an alarm. */
     static final long ALARM_CLEAR_MS = 30 * 60_000L;
 
+    /** An automatic update waits this long after the release. */
+    static final long RIPE_MS = 3 * 24 * 60 * 60_000L;
+
     private UpdateRules() {}
 
     /** What is going on on the phone right now (read by Updater.moment). */
@@ -43,6 +46,15 @@ final class UpdateRules {
         if (app == KitApp.ALERT && m.nextAlarm > 0 && m.nextAlarm - m.now < ALARM_CLEAR_MS) return Block.ALARM;
         if (app == KitApp.LIGHT && m.torchOn) return Block.LIGHT;
         return Block.NONE;
+    }
+
+    /**
+     * Whether a release is old enough to install unasked. Android cannot go
+     * back to an older version, so a bad release needs time to be noticed and
+     * taken down first. A date in the future (a wrong clock) is not ripe.
+     */
+    static boolean ripe(long published, long now) {
+        return now - published >= RIPE_MS;
     }
 
     /** Whether a downloaded APK is a later version of this very app, signed with its release key. */

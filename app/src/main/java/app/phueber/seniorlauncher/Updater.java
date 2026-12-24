@@ -43,7 +43,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Finds, downloads, checks and installs updates of the Senior Kit apps for the
- * Updates screen. One task at a time, on its own thread; what it knows is kept
+ * Updates screen and for UpdateJob. One task at a time, on its own thread; what it knows is kept
  * in memory only, for the screen to draw.
  *
  * The internet is used for nothing else in this app, and only here: GitHub is
@@ -141,6 +141,28 @@ final class Updater {
                 if (apps.contains(app)) install(ctx, app, false, () -> !new Store(ctx).locked());
             }
         });
+    }
+
+    /**
+     * UpdateJob's run: looks for updates and installs those Android does not
+     * ask about. Never a missing app, never a question. What is left over
+     * waits for the helper (Store.updatesWaiting).
+     */
+    static void automatic(Context c, Go go, Runnable done) {
+        Context ctx = c.getApplicationContext();
+        run(ctx, () -> {
+            checkNow(ctx);
+            remember(ctx); // now, too: updating this app itself ends the run
+            for (KitApp app : KitApp.values()) {
+                if (!go.on() || installed(ctx, app) == null || !offered(ctx, app)) continue;
+                if (UpdateRules.ripe(latest(app).published, System.currentTimeMillis())) {
+                    install(ctx, app, true, go);
+                } else {
+                    note(app, R.string.updates_new);
+                }
+            }
+        });
+        THREAD.execute(done);
     }
 
     private static void run(Context c, Runnable task) {

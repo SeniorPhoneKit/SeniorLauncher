@@ -24,6 +24,7 @@ public final class Store {
     private static final String K_SALT = "pin_salt";
     private static final String K_HASH = "pin_hash";
     private static final String K_SEEDED = "seeded";
+    private static final String K_AUTO_UPDATE = "auto_update";
     /** Names of kit apps with a newer version not installed yet, comma-separated (Updater). */
     private static final String K_UPDATES_WAITING = "updates_waiting";
     private static final String K_THEME = "theme";
@@ -371,6 +372,15 @@ public final class Store {
 
     public synchronized void setPaging(Paging.Mode mode) {
         prefs.edit().putString(K_PAGING, mode.name()).commit();
+    }
+
+    /** Automatic updates of the Senior Kit apps (UpdateJob); off until the helper turns them on. */
+    public synchronized boolean autoUpdate() {
+        return prefs.getBoolean(K_AUTO_UPDATE, false);
+    }
+
+    public synchronized void setAutoUpdate(boolean on) {
+        prefs.edit().putBoolean(K_AUTO_UPDATE, on).commit();
     }
 
     public synchronized String updatesWaiting() {

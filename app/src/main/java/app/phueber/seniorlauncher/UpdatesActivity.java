@@ -16,7 +16,8 @@ import java.util.List;
 /**
  * The helper's Updates screen: every Senior Kit app with its installed and
  * newest version, Check now, Update for one or all, and Install for a missing
- * one. The work is Updater's; this only draws what it knows, and lends it a
+ * one, and automatic updates on or off. Nothing is fetched until the helper
+ * taps a button or has turned automatic updates on. The work is Updater's; this only draws what it knows, and lends it a
  * place for Android's question.
  */
 public final class UpdatesActivity extends HelperActivity {
@@ -77,6 +78,27 @@ public final class UpdatesActivity extends HelperActivity {
         }
 
         for (KitApp app : KitApp.values()) addApp(app, allowed && !busy);
+
+        TextView heading = Ui.bold(this, getString(R.string.updates_auto), Ui.TEXT_BUTTON);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) heading.setAccessibilityHeading(true);
+        content.addView(heading, Ui.fullWidth(this, 36));
+        boolean auto = store.autoUpdate();
+        for (boolean on : new boolean[] {false, true}) {
+            String label = getString(on ? R.string.updates_auto_on : R.string.updates_auto_off);
+            Button b = on == auto
+                    ? Ui.button(this, getString(R.string.settings_colour_chosen, label), R.color.green)
+                    : Ui.outlined(this, label);
+            b.setSelected(on == auto);
+            b.setOnClickListener(v -> {
+                if (closedByLock()) return;
+                store.setAutoUpdate(on);
+                UpdateJob.sync(this);
+                render();
+            });
+            content.addView(b, Ui.fullWidth(this, 8));
+        }
+        content.addView(muted(getString(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                ? R.string.updates_auto_explain : R.string.updates_auto_explain_old)), Ui.fullWidth(this, 8));
         content.addView(muted(getString(R.string.updates_source)), Ui.fullWidth(this, 36));
     }
 
