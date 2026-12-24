@@ -36,6 +36,7 @@ public final class SettingsActivity extends HelperActivity {
     private static CharSequence pendingMessage;
 
     private android.app.Dialog dialog;
+    private TextView updatesWaiting;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -146,6 +147,15 @@ public final class SettingsActivity extends HelperActivity {
         phone.setOnClickListener(v -> open(new Intent(Settings.ACTION_SETTINGS), null));
         content.addView(phone, Ui.fullWidth(this, 36));
         content.addView(explanation(getString(R.string.settings_phone_explain)), Ui.fullWidth(this, 8));
+
+        // Updates of all Senior Kit apps; the line only while one is waiting.
+        Button updates = Ui.button(this, getString(R.string.updates_title), R.color.blue);
+        updates.setOnClickListener(v -> {
+            if (!closedByLock()) startActivity(new Intent(this, UpdatesActivity.class));
+        });
+        content.addView(updates, Ui.fullWidth(this, 36));
+        updatesWaiting = explanation("");
+        content.addView(updatesWaiting, Ui.fullWidth(this, 8));
 
         // Backup: through the system's file picker, so the helper chooses
         // where and no storage permission is needed. Like everything here,
@@ -270,6 +280,9 @@ public final class SettingsActivity extends HelperActivity {
 
     @Override
     protected void onFront() {
+        String names = store.updatesWaiting(); // changes on the Updates screen
+        updatesWaiting.setText(getString(R.string.updates_waiting_line, names.replace(",", ", ")));
+        updatesWaiting.setVisibility(names.isEmpty() ? View.GONE : View.VISIBLE);
         showPending();
     }
 

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_title">Updates</string>
+    <string name="updates_waiting_line">Update wartet: %1$s</string>
+    <string name="updates_check">Jetzt prüfen</string>
+    <string name="updates_busy">Bitte warten …</string>
+    <string name="updates_all">Alle aktualisieren</string>
+    <string name="updates_update">Aktualisieren</string>
+    <string name="updates_install">Installieren</string>
+    <string name="updates_allow">Installieren erlauben</string>
+    <string name="updates_allow_explain">Android fragt zuerst, ob „%1$s“ Apps installieren darf. Schalten Sie es ein und gehen Sie dann zurück.</string>
+
+    <string name="updates_installed">Installiert: %1$s</string>
+    <string name="updates_available">Neu: %1$s</string>
+    <string name="updates_current">Auf dem neuesten Stand.</string>
+    <string name="updates_missing">Nicht installiert.</string>
+
+    <string name="updates_downloading">Wird heruntergeladen …</string>
+    <string name="updates_installing">Wird installiert …</string>
+    <string name="updates_done">Fertig.</string>
+    <string name="updates_waiting">Braucht Ihre Bestätigung: Tippen Sie auf „Aktualisieren“.</string>
+    <string name="updates_not_confirmed">Nicht installiert: Es wurde nicht bestätigt.</string>
+    <string name="updates_failed">Android konnte es nicht installieren.</string>
+    <string name="updates_refused">Abgelehnt: Die Datei ist nicht die echte App.</string>
+    <string name="updates_no_network">Keine Verbindung. Bitte versuchen Sie es später noch einmal.</string>
+    <string name="updates_rate_limit">Zu oft geprüft. Bitte versuchen Sie es in einer Stunde noch einmal.</string>
+    <string name="updates_bad_answer">Die Update-Seite hat keine brauchbare Antwort gegeben.</string>
+    <string name="updates_no_release">Noch keine fertige Version.</string>
+    <string name="updates_during_call">Nicht während eines Anrufs. Bitte versuchen Sie es später noch einmal.</string>
+    <string name="updates_alarm">Nicht jetzt: Ein Wecker klingelt oder klingelt bald.</string>
+    <string name="updates_light_on">Nicht, solange die Taschenlampe an ist.</string>
+
+    <string name="updates_source">Updates kommen von den Senior-Kit-Seiten auf GitHub. Über dieses Telefon wird nichts gesendet.</string>
+</resources>

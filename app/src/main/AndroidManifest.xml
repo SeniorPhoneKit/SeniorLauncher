@@ -8,6 +8,13 @@
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
 
+    <!-- Updates of the Senior Kit apps, the only use of the internet (Updater). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Installing them: the helper must also switch it on in the phone's settings.
+         The second lets Android 12+ skip its question for apps installed from here. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+
     <!-- The other Senior apps' settings, for "Save/Load all Senior apps' settings"
          (SettingsBackup). QUERY_ALL_PACKAGES already shows them; named here so
          the dependency is visible and survives if that permission ever goes. -->
@@ -75,6 +82,15 @@
             android:exported="false"
             android:screenOrientation="portrait"
             tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity
+            android:name=".UpdatesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <!-- Android's word on an install, for Updater. -->
+        <receiver
+            android:name=".UpdateResult"
+            android:exported="false" />
         <!-- The current notifications for the home screen's notifications card,
              once the helper grants "Notification access". Only the system can
              bind it (the permission); it keeps everything in memory. -->

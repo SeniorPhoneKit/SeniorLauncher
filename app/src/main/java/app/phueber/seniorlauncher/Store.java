@@ -24,6 +24,8 @@ public final class Store {
     private static final String K_SALT = "pin_salt";
     private static final String K_HASH = "pin_hash";
     private static final String K_SEEDED = "seeded";
+    /** Names of kit apps with a newer version not installed yet, comma-separated (Updater). */
+    private static final String K_UPDATES_WAITING = "updates_waiting";
     private static final String K_THEME = "theme";
     /** How app icons are shown (IconShape.Style); absent means Round. */
     private static final String K_ICONS = "icon_style";
@@ -369,6 +371,14 @@ public final class Store {
 
     public synchronized void setPaging(Paging.Mode mode) {
         prefs.edit().putString(K_PAGING, mode.name()).commit();
+    }
+
+    public synchronized String updatesWaiting() {
+        return prefs.getString(K_UPDATES_WAITING, "");
+    }
+
+    public synchronized void setUpdatesWaiting(String names) {
+        prefs.edit().putString(K_UPDATES_WAITING, names).commit();
     }
 
     /**
