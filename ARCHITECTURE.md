@@ -665,3 +665,11 @@ Settings → Updates installs new versions of the five Senior Kit apps
   turns on; `BIND_NOTIFICATION_LISTENER_SERVICE` on the listener only means
   that the system alone may bind it. On Android 13+ an APK installed outside
   a store needs "Allow restricted settings" in its app info first.
+
+## Languages
+
+`values` (English) and `values-de` are complete. `values-fr`, `-it`, `-pt-rPT`,
+`-es` and `-nl` hold only what the senior sees; Android shows the helper's texts
+in English there. Lint cannot tell a left-out text from a forgotten one, so its
+`MissingTranslation` check is off and `TranslationsTest` checks that German is
+complete, that the five others hold the same texts, and that placeholders match.

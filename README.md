@@ -7,7 +7,8 @@ Big tiles open the apps you use. If there are more than fit, big **Next** and
 own. The top shows the time, the date and the battery, and says clearly
 **Charging** when the phone is plugged in.
 
-English and German. The app follows the phone's language.
+English and German. What the senior sees is also in French, Italian,
+Portuguese, Spanish and Dutch. The app follows the phone's language.
 
 [Deutsch weiter unten](#seniorlauncher-deutsch)
 
@@ -193,6 +194,10 @@ Große Kacheln öffnen die Apps, die Sie benutzen. Passen nicht alle auf eine
 Seite, blättern große Knöpfe **Weiter** und **Vorige** um; nichts scrollt und
 nichts verschiebt sich von selbst. Oben stehen Uhrzeit, Datum und Akku, und
 während das Telefon lädt, steht dort deutlich **Lädt**.
+
+Deutsch und Englisch. Was die Seniorin oder der Senior sieht, gibt es auch auf
+Französisch, Italienisch, Portugiesisch, Spanisch und Niederländisch. Die App
+folgt der Sprache des Telefons.
 
 ### Was Sie sehen
 

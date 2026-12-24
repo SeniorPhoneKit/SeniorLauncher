@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the senior sees. The helper's texts are left out on purpose and appear in English. -->
+<resources>
+    <string name="app_name">Inicio</string>
+    <string name="back">Atrás</string>
+    <string name="cancel">Cancelar</string>
+    <string name="remove">Quitar</string>
+    <string name="remove_from_home_question">¿Quitar «%1$s» de la pantalla de inicio?</string>
+    <string name="backup_ok">OK</string>
+    <string name="home_apps">Apps</string>
+    <string name="home_widgets">Widgets</string>
+    <string name="home_settings">Ajustes</string>
+    <string name="home_page">Página %1$d de %2$d</string>
+    <string name="home_previous">Anterior</string>
+    <string name="home_next">Siguiente</string>
+    <string name="home_previous_desc">Página anterior</string>
+    <string name="home_next_desc">Página siguiente</string>
+    <string name="home_empty">Todavía no hay aplicaciones. Toque «Apps».</string>
+    <string name="home_empty_locked">Aquí todavía no hay aplicaciones.</string>
+    <string name="home_tile_question">«%1$s»</string>
+    <string name="home_move">Mover</string>
+    <string name="home_tile_action">Mover o quitar</string>
+    <string name="home_locked_desc">Los ajustes están bloqueados. Mantenga pulsado para desbloquear con el PIN.</string>
+    <string name="home_unlock">Desbloquear</string>
+    <string name="home_battery">Batería</string>
+    <string name="home_battery_low">Batería baja</string>
+    <string name="home_battery_charge_hint">Hay que cargarlo</string>
+    <string name="home_battery_charging">Cargando</string>
+    <string name="home_battery_full">Batería llena</string>
+    <string name="home_battery_percent">%1$d %%</string>
+    <string name="notes_none">No hay mensajes nuevos</string>
+    <string name="notes_connecting">Conectando con las notificaciones…</string>
+    <plurals name="notes_more">
+        <item quantity="one">y %d mensaje más</item>
+        <item quantity="many">y %d mensajes más</item>
+        <item quantity="other">y %d mensajes más</item>
+    </plurals>
+    <plurals name="notes_count">
+        <item quantity="one">%d mensaje</item>
+        <item quantity="many">%d mensajes</item>
+        <item quantity="other">%d mensajes</item>
+    </plurals>
+    <string name="notes_just_now">ahora mismo</string>
+    <plurals name="notes_minutes">
+        <item quantity="one">hace %d min</item>
+        <item quantity="many">hace %d min</item>
+        <item quantity="other">hace %d min</item>
+    </plurals>
+    <string name="notes_today">hoy %1$s</string>
+    <string name="notes_yesterday">ayer %1$s</string>
+    <string name="notes_action_open">Abrir</string>
+    <string name="notes_action_open_remove">Abrir y quitar</string>
+    <string name="notes_action_remove">Quitar</string>
+    <string name="pin_unlock_title">Desbloquear</string>
+    <string name="pin_unlock_message">Introduzca el PIN.</string>
+    <string name="pin_unlock">Desbloquear</string>
+    <string name="pin_hint">PIN</string>
+    <string name="pin_wrong">PIN incorrecto.</string>
+</resources>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the senior sees. The helper's texts are left out on purpose and appear in English. -->
+<resources>
+    <string name="app_name">Start</string>
+    <string name="back">Terug</string>
+    <string name="cancel">Annuleren</string>
+    <string name="remove">Verwijderen</string>
+    <string name="remove_from_home_question">‘%1$s’ van het startscherm verwijderen?</string>
+    <string name="backup_ok">OK</string>
+    <string name="home_apps">Apps</string>
+    <string name="home_widgets">Widgets</string>
+    <string name="home_settings">Instellingen</string>
+    <string name="home_page">Pagina %1$d van %2$d</string>
+    <string name="home_previous">Vorige</string>
+    <string name="home_next">Volgende</string>
+    <string name="home_previous_desc">Vorige pagina</string>
+    <string name="home_next_desc">Volgende pagina</string>
+    <string name="home_empty">Nog geen apps. Tik op ‘Apps’.</string>
+    <string name="home_empty_locked">Hier staan nog geen apps.</string>
+    <string name="home_tile_question">‘%1$s’</string>
+    <string name="home_move">Verplaatsen</string>
+    <string name="home_tile_action">Verplaatsen of verwijderen</string>
+    <string name="home_locked_desc">De instellingen zijn vergrendeld. Houd ingedrukt om met de pincode te ontgrendelen.</string>
+    <string name="home_unlock">Ontgrendelen</string>
+    <string name="home_battery">Accu</string>
+    <string name="home_battery_low">Accu bijna leeg</string>
+    <string name="home_battery_charge_hint">Graag opladen</string>
+    <string name="home_battery_charging">Laadt op</string>
+    <string name="home_battery_full">Vol</string>
+    <string name="home_battery_percent">%1$d%%</string>
+    <string name="notes_none">Geen nieuwe berichten</string>
+    <string name="notes_connecting">Verbinden met meldingen…</string>
+    <plurals name="notes_more">
+        <item quantity="one">en nog %d bericht</item>
+        <item quantity="other">en nog %d berichten</item>
+    </plurals>
+    <plurals name="notes_count">
+        <item quantity="one">%d bericht</item>
+        <item quantity="other">%d berichten</item>
+    </plurals>
+    <string name="notes_just_now">zojuist</string>
+    <plurals name="notes_minutes">
+        <item quantity="one">%d min geleden</item>
+        <item quantity="other">%d min geleden</item>
+    </plurals>
+    <string name="notes_today">vandaag %1$s</string>
+    <string name="notes_yesterday">gisteren %1$s</string>
+    <string name="notes_action_open">Openen</string>
+    <string name="notes_action_open_remove">Openen en verwijderen</string>
+    <string name="notes_action_remove">Verwijderen</string>
+    <string name="pin_unlock_title">Ontgrendelen</string>
+    <string name="pin_unlock_message">Voer de pincode in.</string>
+    <string name="pin_unlock">Ontgrendelen</string>
+    <string name="pin_hint">Pincode</string>
+    <string name="pin_wrong">Verkeerde pincode.</string>
+</resources>
