@@ -94,6 +94,14 @@
             android:name=".UpdateJob"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- Updated: back to this home screen, see Replaced. -->
+        <receiver
+            android:name=".Replaced"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
         <!-- Android's word on an install, for Updater. -->
         <receiver
             android:name=".UpdateResult"

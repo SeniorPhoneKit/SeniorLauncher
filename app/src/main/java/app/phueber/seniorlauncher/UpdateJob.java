@@ -24,8 +24,8 @@ public final class UpdateJob extends JobService {
 
     /**
      * Makes the job match the setting. The home screen calls it when it
-     * starts, which is also after every restart of the phone and update of
-     * this app, so the job needs no start-at-boot permission.
+     * starts, which is also after every restart of the phone, so the job needs
+     * no start-at-boot permission.
      */
     static void sync(Context c) {
         JobScheduler jobs = c.getSystemService(JobScheduler.class);

@@ -135,7 +135,7 @@ public final class SettingsActivity extends HelperActivity {
         Button home = Ui.button(this, getString(R.string.settings_home_app), R.color.blue);
         home.setOnClickListener(v -> chooseHome());
         content.addView(home, Ui.fullWidth(this, 36));
-        if (!isDefaultHome()) {
+        if (!isDefaultHome(this)) {
             content.addView(Steps.button(this, R.string.steps_home_title, R.array.steps_home,
                     R.array.steps_home_notes, new Steps.Action(R.string.settings_home_app, this::chooseHome)),
                     Ui.fullWidth(this, 12));
@@ -315,12 +315,12 @@ public final class SettingsActivity extends HelperActivity {
     }
 
     /** Whether pressing Home opens this app: then the steps to choose it are not needed. */
-    private boolean isDefaultHome() {
+    static boolean isDefaultHome(Context c) {
         try {
-            android.content.pm.ResolveInfo r = getPackageManager().resolveActivity(
+            android.content.pm.ResolveInfo r = c.getPackageManager().resolveActivity(
                     new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),
                     android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
-            return r != null && r.activityInfo != null && getPackageName().equals(r.activityInfo.packageName);
+            return r != null && r.activityInfo != null && c.getPackageName().equals(r.activityInfo.packageName);
         } catch (RuntimeException e) {
             return false;
         }
