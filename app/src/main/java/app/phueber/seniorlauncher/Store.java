@@ -24,6 +24,9 @@ public final class Store {
     private static final String K_SALT = "pin_salt";
     private static final String K_HASH = "pin_hash";
     private static final String K_SEEDED = "seeded";
+    private static final String K_AUTO_UPDATE = "auto_update";
+    /** Names of kit apps with a newer version not installed yet, comma-separated (Updater). */
+    private static final String K_UPDATES_WAITING = "updates_waiting";
     private static final String K_THEME = "theme";
     /** How app icons are shown (IconShape.Style); absent means Round. */
     private static final String K_ICONS = "icon_style";
@@ -384,6 +387,23 @@ public final class Store {
     public synchronized void setTouch(Touch.Setting s) {
         prefs.edit().putBoolean(K_TOUCH_SLIDING, s.slidingChoice()).putInt(K_TOUCH_HOLD, s.holdMs).commit();
         LockProvider.notifyChanged(app); // the other apps follow
+    }
+
+    /** Automatic updates of the Senior Kit apps (UpdateJob); off until the helper turns them on. */
+    public synchronized boolean autoUpdate() {
+        return prefs.getBoolean(K_AUTO_UPDATE, false);
+    }
+
+    public synchronized void setAutoUpdate(boolean on) {
+        prefs.edit().putBoolean(K_AUTO_UPDATE, on).commit();
+    }
+
+    public synchronized String updatesWaiting() {
+        return prefs.getString(K_UPDATES_WAITING, "");
+    }
+
+    public synchronized void setUpdatesWaiting(String names) {
+        prefs.edit().putString(K_UPDATES_WAITING, names).commit();
     }
 
     /**

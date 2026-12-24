@@ -209,6 +209,7 @@ public class HomeActivity extends Activity {
         }
         shownTheme = Ui.applyTheme(this);
         Widgets.followTheme(this, shownTheme);
+        UpdateJob.sync(this); // after a restart of the phone or an update of this app
         store = new Store(this);
         shownIcons = store.iconStyle();
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);

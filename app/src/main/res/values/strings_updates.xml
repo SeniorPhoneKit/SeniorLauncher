@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_title">Updates</string>
+    <!-- Settings, under the button. %1$s = names, e.g. "SeniorPhone, SeniorNav". -->
+    <string name="updates_waiting_line">Update waiting: %1$s</string>
+    <string name="updates_check">Check now</string>
+    <string name="updates_busy">Please wait …</string>
+    <string name="updates_all">Update all</string>
+    <string name="updates_update">Update</string>
+    <string name="updates_install">Install</string>
+    <string name="updates_allow">Allow installing</string>
+    <!-- %1$s = this app's name as Android shows it. -->
+    <string name="updates_allow_explain">Android first asks whether “%1$s” may install apps. Switch it on, then go back.</string>
+
+    <string name="updates_installed">Installed: %1$s</string>
+    <string name="updates_available">New: %1$s</string>
+    <string name="updates_current">Up to date.</string>
+    <string name="updates_missing">Not installed.</string>
+
+    <string name="updates_downloading">Downloading …</string>
+    <string name="updates_installing">Installing …</string>
+    <string name="updates_done">Done.</string>
+    <string name="updates_waiting">Needs your confirmation: tap Update.</string>
+    <string name="updates_new">Brand new: installs itself after three days, or tap Update.</string>
+    <string name="updates_not_confirmed">Not installed: it was not confirmed.</string>
+    <string name="updates_failed">Android could not install it.</string>
+    <string name="updates_refused">Refused: the file is not the genuine app.</string>
+    <string name="updates_no_network">No connection. Please try again later.</string>
+    <string name="updates_rate_limit">Checked too often. Please try again in an hour.</string>
+    <string name="updates_bad_answer">The update page gave no usable answer.</string>
+    <string name="updates_no_release">No finished version yet.</string>
+    <string name="updates_during_call">Not during a call. Please try again later.</string>
+    <string name="updates_alarm">Not now: an alarm is ringing or due soon.</string>
+    <string name="updates_light_on">Not while the flashlight is on.</string>
+
+    <string name="updates_auto">Automatic updates</string>
+    <string name="updates_auto_on">On</string>
+    <string name="updates_auto_off">Off</string>
+    <string name="updates_auto_explain">Once a day on Wi-Fi, while the phone is not in use, three days after a release. What Android wants confirmed waits here.</string>
+    <string name="updates_auto_explain_old">Looks once a day on Wi-Fi. This Android version wants every update confirmed, so they wait here.</string>
+    <string name="updates_source">Updates come from the Senior Kit pages on GitHub. Nothing about this phone is sent.</string>
+</resources>

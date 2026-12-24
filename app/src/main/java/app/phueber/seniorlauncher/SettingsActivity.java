@@ -36,6 +36,7 @@ public final class SettingsActivity extends HelperActivity {
     private static CharSequence pendingMessage;
 
     private android.app.Dialog dialog;
+    private TextView updatesWaiting;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -137,7 +138,7 @@ public final class SettingsActivity extends HelperActivity {
         Button home = Ui.button(this, getString(R.string.settings_home_app), R.color.blue);
         home.setOnClickListener(v -> chooseHome());
         content.addView(home, Ui.fullWidth(this, 36));
-        if (!isDefaultHome()) {
+        if (!isDefaultHome(this)) {
             content.addView(Steps.button(this, R.string.steps_home_title, R.array.steps_home,
                     R.array.steps_home_notes, new Steps.Action(R.string.settings_home_app, this::chooseHome)),
                     Ui.fullWidth(this, 12));
@@ -149,6 +150,15 @@ public final class SettingsActivity extends HelperActivity {
         phone.setOnClickListener(v -> open(new Intent(Settings.ACTION_SETTINGS), null));
         content.addView(phone, Ui.fullWidth(this, 36));
         content.addView(explanation(getString(R.string.settings_phone_explain)), Ui.fullWidth(this, 8));
+
+        // Updates of all Senior Kit apps; the line only while one is waiting.
+        Button updates = Ui.button(this, getString(R.string.updates_title), R.color.blue);
+        updates.setOnClickListener(v -> {
+            if (!closedByLock()) startActivity(new Intent(this, UpdatesActivity.class));
+        });
+        content.addView(updates, Ui.fullWidth(this, 36));
+        updatesWaiting = explanation("");
+        content.addView(updatesWaiting, Ui.fullWidth(this, 8));
 
         // Backup: through the system's file picker, so the helper chooses
         // where and no storage permission is needed. Like everything here,
@@ -273,6 +283,9 @@ public final class SettingsActivity extends HelperActivity {
 
     @Override
     protected void onFront() {
+        String names = store.updatesWaiting(); // changes on the Updates screen
+        updatesWaiting.setText(getString(R.string.updates_waiting_line, names.replace(",", ", ")));
+        updatesWaiting.setVisibility(names.isEmpty() ? View.GONE : View.VISIBLE);
         showPending();
     }
 
@@ -305,12 +318,12 @@ public final class SettingsActivity extends HelperActivity {
     }
 
     /** Whether pressing Home opens this app: then the steps to choose it are not needed. */
-    private boolean isDefaultHome() {
+    static boolean isDefaultHome(Context c) {
         try {
-            android.content.pm.ResolveInfo r = getPackageManager().resolveActivity(
+            android.content.pm.ResolveInfo r = c.getPackageManager().resolveActivity(
                     new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),
                     android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
-            return r != null && r.activityInfo != null && getPackageName().equals(r.activityInfo.packageName);
+            return r != null && r.activityInfo != null && c.getPackageName().equals(r.activityInfo.packageName);
         } catch (RuntimeException e) {
             return false;
         }

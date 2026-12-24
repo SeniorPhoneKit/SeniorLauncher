@@ -141,6 +141,24 @@ Needs Android 8.0 or newer.
   are never saved; a load leaves this phone's lock as it is. Each Senior app
   can also save and load just its own settings; either kind of file loads
   either way.
+- **Settings → Updates** keeps all Senior Kit apps up to date. **Check now**
+  looks for new versions; **Update** and **Update all** install them, and
+  **Install** adds an app that is missing. The first time, tap **Allow
+  installing** and switch it on. **Automatic updates** (off at first) does it
+  by itself: once a day on Wi-Fi, while the phone is not in use, and three
+  days after a version came out. Never during a call, while an alarm rings or
+  shortly before one, or while the flashlight is on.
+  Android asks **once per app**, the first time it is updated from here; tap
+  Update. After that, updates need no question on Android 12 and newer. On
+  Android 11 and older Android asks every time, so updates wait for you:
+  Settings then says **Update waiting**.
+
+**Internet:** the app works without internet. Only the update feature goes
+online, if you use it: when you tap a button there, or once a day with
+Automatic updates on. It asks GitHub, where
+the Senior Kit apps are published, and sends nothing about the phone or the
+person. As with any website, GitHub sees the internet address. Before
+installing, it checks that a file is the genuine app.
 
 ## Automation (Trigly, Tasker, …)
 
@@ -314,6 +332,25 @@ Benötigt Android 8.0 oder neuer.
   Sperre dieses Telefons, wie sie ist. Jede Senior-App kann auch nur ihre
   eigenen Einstellungen speichern und laden; beide Arten von Datei lassen
   sich auf beiden Wegen laden.
+- **Einstellungen → Updates** hält alle Senior-Kit-Apps aktuell. **Jetzt
+  prüfen** sucht neue Versionen; **Aktualisieren** und **Alle aktualisieren**
+  installieren sie, und **Installieren** fügt eine fehlende App hinzu. Tippen
+  Sie beim ersten Mal auf **Installieren erlauben** und schalten Sie es ein.
+  **Automatische Updates** (anfangs aus) erledigt das von selbst: einmal am
+  Tag im WLAN, während das Telefon nicht benutzt wird, und drei Tage nach dem
+  Erscheinen einer Version. Nie während eines Anrufs, während ein Wecker
+  klingelt oder kurz davor, oder solange die Taschenlampe an ist.
+  Android fragt **einmal pro App**, wenn sie zum ersten Mal von hier
+  aktualisiert wird; tippen Sie auf Aktualisieren. Danach geht es ab Android
+  12 ohne Frage. Bis Android 11 fragt Android jedes Mal, deshalb warten
+  Updates auf Sie: In den Einstellungen steht dann **Update wartet**.
+
+**Internet:** Die App funktioniert ohne Internet. Nur die Update-Funktion geht
+online, wenn Sie sie nutzen: wenn Sie dort auf eine Taste tippen, oder einmal am
+Tag bei eingeschalteten automatischen Updates. Sie fragt GitHub, wo die Senior-Kit-Apps veröffentlicht werden, und
+sendet nichts über das Telefon oder die Person. Wie bei jeder Website sieht
+GitHub die Internet-Adresse. Vor dem Installieren prüft sie, ob eine Datei die
+echte App ist.
 
 ### Automatisierung (Trigly, Tasker, …)
 
