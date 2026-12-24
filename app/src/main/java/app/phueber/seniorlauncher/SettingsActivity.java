@@ -124,6 +124,9 @@ public final class SettingsActivity extends HelperActivity {
             content.addView(b, Ui.fullWidth(this, 8));
         }
 
+        // Which touches count as a tap, here and in the other Senior apps.
+        content.addView(new TouchSection(this, store, this::closedByLock), Ui.fullWidth(this, 36));
+
         // The order of the home screen; also reachable by holding a tile.
         Button arrange = Ui.button(this, getString(R.string.settings_arrange), R.color.blue);
         arrange.setOnClickListener(v -> {

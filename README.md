@@ -108,6 +108,14 @@ Needs Android 8.0 or newer.
   default) or As designed (each app's own shape).
 - **Settings → Turn pages**: Buttons (Previous / Next, the default) or Swipe
   (swipe left or right; a tap still only opens, holding still works).
+- **Settings → Touch**: against fingers that touch by accident. **Ignore
+  sliding fingers** makes a finger that brushes over a tile do nothing.
+  **Shortest press** (0 to 1000 ms, in steps of 25) makes every shorter touch
+  do nothing, and sliding too; start around 100 to 150 ms. Press the field
+  below it, best with the senior's finger: it says how long the press was and
+  whether it counts. It applies to tiles, buttons, questions and the widgets on
+  the home screen, and the other Senior apps follow it. Typing the PIN needs no
+  long press.
 - **Settings → Lock**: choose a PIN (4 to 8 digits). Afterwards only the
   tiles are left, so nothing can be changed by accident. To unlock, press and
   hold the padlock at the top and enter the PIN; the Phone and Alarm apps
@@ -147,6 +155,7 @@ broadcast to package `app.phueber.seniorlauncher`. All extras are text.
 | Broadcast | `app.phueber.seniorlauncher.action.SET_ICONS` | `style`: `round` or `designed` | Picks the icon style, like Settings → App icons. |
 | Broadcast | `app.phueber.seniorlauncher.action.MESSAGES_TAP` | `action`: `open`, `open_remove` or `remove` | Picks what a tap on a message does, like Widgets → Messages. |
 | Broadcast | `app.phueber.seniorlauncher.action.SET_PAGING` | `mode`: `buttons` or `swipe` | Picks how pages turn, like Settings → Turn pages. |
+| Broadcast | `app.phueber.seniorlauncher.action.SET_TOUCH` | `shortest_press`: 0 to 1000 (ms); `ignore_sliding`: `on` or `off`; one or both | Sets which touches count, like Settings → Touch. |
 
 Spaces and upper/lower case do not matter; anything unreadable is ignored.
 Example in Trigly, lock every night at 22:00: trigger *Time 22:00*, action
@@ -265,6 +274,15 @@ Benötigt Android 8.0 oder neuer.
 - **Einstellungen → Seiten blättern**: Tasten (Vorige / Weiter, die
   Voreinstellung) oder Wischen (nach links oder rechts wischen; ein Tipp
   öffnet weiterhin nur, Gedrückthalten funktioniert weiter).
+- **Einstellungen → Berühren**: gegen versehentliches Berühren. **Streifende
+  Finger ignorieren**: Ein Finger, der über eine Kachel streicht, bewirkt
+  nichts. **Kürzester Druck** (0 bis 1000 ms, in Schritten von 25): Jede
+  kürzere Berührung bewirkt nichts, Streifen auch nicht; beginnen Sie mit etwa
+  100 bis 150 ms. Drücken Sie auf das Feld darunter, am besten mit dem Finger
+  der Seniorin oder des Seniors: Es sagt, wie lang der Druck war und ob er
+  zählt. Das gilt für Kacheln, Tasten, Rückfragen und die Widgets auf dem
+  Startbildschirm, und die anderen Senior-Apps richten sich danach. Beim
+  Eintippen der PIN ist kein langer Druck nötig.
 - **Einstellungen → Sperren**: eine PIN wählen (4 bis 8 Ziffern). Danach sind
   nur noch die Kacheln da, sodass nichts aus Versehen geändert wird. Zum
   Entsperren das Schloss oben gedrückt halten und die PIN eingeben; die
@@ -311,6 +329,7 @@ Text.
 | Broadcast | `app.phueber.seniorlauncher.action.SET_ICONS` | `style`: `round` oder `designed` (auch `rund`, `original`) | Wählt die App-Symbole wie Einstellungen → App-Symbole. |
 | Broadcast | `app.phueber.seniorlauncher.action.MESSAGES_TAP` | `action`: `open`, `open_remove` oder `remove` (auch `öffnen`, `entfernen`) | Wählt, was ein Tipp auf eine Nachricht tut, wie Widgets → Nachrichten. |
 | Broadcast | `app.phueber.seniorlauncher.action.SET_PAGING` | `mode`: `buttons` oder `swipe` (auch `tasten`, `wischen`) | Wählt, wie geblättert wird, wie Einstellungen → Seiten blättern. |
+| Broadcast | `app.phueber.seniorlauncher.action.SET_TOUCH` | `shortest_press`: 0 bis 1000 (ms); `ignore_sliding`: `on` oder `off` (auch `an`, `aus`); eins oder beide | Legt fest, welche Berührungen zählen, wie Einstellungen → Berühren. |
 
 Leerzeichen und Groß-/Kleinschreibung sind egal; Unlesbares wird ignoriert.
 Beispiel in Trigly, jeden Abend um 22:00 sperren: Auslöser *Zeit 22:00*,

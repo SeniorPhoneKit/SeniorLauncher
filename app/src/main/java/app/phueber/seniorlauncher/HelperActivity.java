@@ -24,6 +24,13 @@ abstract class HelperActivity extends Activity {
     private Paging.Mode builtPaging;
     private boolean recreating;
 
+    private final TouchGuard touch = new TouchGuard(() -> TouchSetting.now(this));
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        return touch.dispatch(getWindow(), e, super::dispatchTouchEvent);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

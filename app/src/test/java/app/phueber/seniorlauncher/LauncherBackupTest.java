@@ -43,7 +43,7 @@ public class LauncherBackupTest {
     /** Through the file and back, as a restore sees it. */
     private static LauncherBackup.Settings roundTrip(Set<String> noteApps) throws Exception {
         Map<String, Object> s = LauncherBackup.export(savedHome(), new TreeSet<>(Collections.singleton(7)),
-                "DARK", IconShape.Style.DESIGNED, Paging.Mode.SWIPE, noteApps, NoteTap.Choice.OPEN_REMOVE, SAVED_PHONE);
+                "DARK", IconShape.Style.DESIGNED, Paging.Mode.SWIPE, new Touch.Setting(true, 125), noteApps, NoteTap.Choice.OPEN_REMOVE, SAVED_PHONE);
         String file = Backup.writeOne("2026-11-23T10:00:00Z", Backup.LAUNCHER, "0.0.3", s);
         return LauncherBackup.read(Backup.settingsFor(file, Backup.LAUNCHER));
     }
@@ -59,6 +59,7 @@ public class LauncherBackupTest {
         assertEquals("DARK", s.theme);
         assertEquals(IconShape.Style.DESIGNED, s.icons);
         assertEquals(Paging.Mode.SWIPE, s.paging);
+        assertEquals(new Touch.Setting(true, 125), s.touch);
         assertEquals(NoteTap.Choice.OPEN_REMOVE, s.noteTap);
         assertEquals(new TreeSet<>(Arrays.asList("com.chat", "com.phone")), s.notificationApps);
         LauncherBackup.Plan p = LauncherBackup.plan(s, Collections.emptyList(), c -> c, id -> null);
@@ -113,6 +114,7 @@ public class LauncherBackupTest {
         assertEquals(IconShape.Style.ROUND, s.icons); // a file from before the setting
         assertEquals(NoteTap.Choice.OPEN, s.noteTap); // likewise
         assertEquals(Paging.Mode.BUTTONS, s.paging); // likewise
+        assertEquals(Touch.Setting.NORMAL, s.touch); // likewise
         assertNull(s.notificationApps);
         assertEquals("com.a", s.home.get(0).label); // no name saved: the package
         assertEquals(1, s.home.get(1).rows);
@@ -135,6 +137,28 @@ public class LauncherBackupTest {
         assertEquals(Paging.Mode.SWIPE, LauncherBackup.read(m).paging);
         m.put("paging", "SOMETHING_NEW");
         assertEquals(Paging.Mode.BUTTONS, LauncherBackup.read(m).paging);
+    }
+
+    @Test public void badTouchIsMalformed() throws Exception {
+        assertMalformedTouch("shortestPress", "125");
+        assertMalformedTouch("shortestPress", -1L);
+        assertMalformedTouch("shortestPress", 1001L);
+        assertMalformedTouch("ignoreSliding", "on");
+        Map<String, Object> m = settings("[]");
+        m.put("shortestPress", 1000L);
+        assertEquals(1000, LauncherBackup.read(m).touch.holdMs);
+    }
+
+    private static void assertMalformedTouch(String key, Object bad) throws Exception {
+        Map<String, Object> m = settings("[]");
+        m.put(key, bad);
+        try {
+            LauncherBackup.read(m);
+        } catch (Backup.Failure f) {
+            assertEquals(Backup.ERROR_MALFORMED, f.code);
+            return;
+        }
+        fail("accepted " + key + " " + bad);
     }
 
     @Test public void badItemsMakeTheWholeEntryMalformed() throws Exception {

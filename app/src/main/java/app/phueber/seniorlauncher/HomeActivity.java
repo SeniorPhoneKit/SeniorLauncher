@@ -189,6 +189,13 @@ public class HomeActivity extends Activity {
         if (notesCard != null && notesCard.isAttachedToWindow()) notesCard.refresh();
     };
 
+    private final TouchGuard touch = new TouchGuard(() -> TouchSetting.now(this));
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        return touch.dispatch(getWindow(), e, super::dispatchTouchEvent);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -64,6 +64,9 @@ public class AutomationTest {
         assertEquals("app.phueber.seniorlauncher.action.MESSAGES_TAP", Automation.MESSAGES_TAP);
         assertEquals("action", Automation.EXTRA_ACTION);
         assertEquals("app.phueber.seniorlauncher.action.SET_PAGING", Automation.SET_PAGING);
+        assertEquals("app.phueber.seniorlauncher.action.SET_TOUCH", Automation.SET_TOUCH);
+        assertEquals("shortest_press", Automation.EXTRA_SHORTEST_PRESS);
+        assertEquals("ignore_sliding", Automation.EXTRA_IGNORE_SLIDING);
         assertEquals("mode", Automation.EXTRA_MODE);
     }
 

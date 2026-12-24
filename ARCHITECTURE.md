@@ -26,6 +26,10 @@ separate app, not part of this one.
 | `HomeActivity` | The home screen: header (time, date, `BatteryView`), helper bar or padlock, one page of the grid (in a `SwipePager`), pager bar or page dots. Rebuilds only when what is visible changed. |
 | `Paging` | Pure: Buttons or Swipe, and the swipe rules: when a touch becomes a swipe, when a swipe turns the page, which page. Unit tested. |
 | `SwipePager` | Holds the grid; in swipe mode takes over a clearly sideways touch from the tiles and turns the page, with the slide. Scrollable for TalkBack. |
+| `Touch` | Pure: the touch setting (ignore sliding, shortest press in ms) and whether one finger may tap. The same class in every Senior app. Unit tested. See "Accidental touches". |
+| `TouchGuard`, `TouchDialog` | Applies `Touch` to one window: every activity and every dialog. The same classes in every Senior app. |
+| `TouchSection`, `TouchTrial` | Settings → Touch: the setting, and the field that says how long the last press was and whether it counts. |
+| `TouchSetting` | Where this app gets the setting from: the `Store`. |
 | `PageDots` | Swipe mode's page dots under the tiles; for TalkBack "Page 2 of 3" with Next page / Previous page actions. |
 | `PageLayout` | A fixed `Pages.ROWS` x `Pages.COLUMNS` grid that always fills its space; places children by row, column and span. Reports the cell size after layout. |
 | `BatteryView` | The battery box: percent plus a word. On battery a light green gauge fills it up to the charge; low is solid red; charging is solid blue and full solid green, both with a lightning bolt (charging and full differ by colour, not only by word). |
@@ -42,7 +46,7 @@ separate app, not part of this one.
 | `IconColor` | Pure: an icon's main colour for Colourful tiles, made readable under white text. Unit tested. |
 | `IconShape` | Pure: the icon styles (Round, As designed) and the Round geometry: adaptive layers at 108/72, whether a legacy icon is already a disc, where a legacy icon goes in its disc. Unit tested. |
 | `RoundIcon` | Every app icon on every screen goes through `RoundIcon.of`: as it is (As designed) or as a filled circle (Round), see "Icons". Caches a legacy icon's measurement per app. |
-| `SettingsActivity` | Lock (choose a PIN), colours, app icons, turn pages, arrange home screen, choose home app (with its steps while this is not the home app), phone settings, backup (save/load this app's or all Senior apps' settings). Closes itself when locked. |
+| `SettingsActivity` | Lock (choose a PIN), colours, app icons, turn pages, touch, arrange home screen, choose home app (with its steps while this is not the home app), phone settings, backup (save/load this app's or all Senior apps' settings). Closes itself when locked. |
 | `Steps` | "How? Show the steps" and the card it opens (a dialog on `dialogCard`, in the chosen theme): numbered steps (string arrays, in the words Android shows), notes for other phones, the setup action itself, and Back, which only closes the card (the system Back too), so the helper returns to the screen it came from. The screens keep one short line per task; the full steps only on demand. The same in every Senior app. Used for choosing the home app (Settings, only while this is not the home app) and notification access (Widgets, while missing; with App info for "Allow restricted settings" on Android 13+). Not on the home-screen card itself: a card of one row has no room for a second button. Helper-facing, so the card, its buttons and the "How? Show the steps" trigger use normal Android sizes (16sp text, 20sp bold title, 48dp buttons, 44dp trigger; named `HELPER_*` constants in `Steps`), not the big senior sizes of `Ui`, which every senior screen keeps. |
 | `SettingsBackup` | Saves and restores the launcher's settings, and every Senior app's through its `BackupProvider`; builds the result texts. Off the main thread. |
 | `LauncherBackup` | Pure: the launcher's settings to and from the backup's map, and the restore plan (apps that are here, widgets reused by provider or listed to add again, ids to free). Unit tested. |
@@ -55,11 +59,11 @@ separate app, not part of this one.
 | `Flashlight` | Pure: SeniorLight's package, widget provider and launcher alias; finds its tile, replaces it in place with the widget, tells whether it is on home as tile or widget. Unit tested. See "Flashlight". |
 | `DefaultApps` | On first run, adds tiles for the default phone, messages, camera, photos, contacts and browser apps. |
 | `Order` | Pure: moves one item to a place counted among the shown items; hidden items keep their place. Unit tested. |
-| `LockProvider` | Tells SeniorPhone, SeniorAlert and SeniorNav whether the home screen is locked and whether a PIN is set, lifts the lock for them when given the PIN, and locks/unlocks without the PIN for SeniorNav's volume-button pattern. |
+| `LockProvider` | Tells SeniorPhone, SeniorAlert and SeniorNav whether the home screen is locked and whether a PIN is set, shares the touch setting, lifts the lock for them when given the PIN, and locks/unlocks without the PIN for SeniorNav's volume-button pattern. |
 | `NavLock` | Pure: only SeniorNav may lock and unlock without the PIN, and locking needs a stored PIN. Unit tested. |
-| `AutomationReceiver` | Commands from automation apps (lock, unlock, theme, icon style, messages tap, paging) by broadcast; goes through `Store` like Settings. |
+| `AutomationReceiver` | Commands from automation apps (lock, unlock, theme, icon style, messages tap, paging, touch) by broadcast; goes through `Store` like Settings. |
 | `Automation` | Pure: the automation action and extra names, and the lenient parsing of their string extras. Unit tested. |
-| `Store` | The ordered home items (with the widgets sized by hand), whether the helper declined the Flashlight replacement, the lock flag with its PIN salt/hash (kept after unlocking), the theme, icon style and paging, the first-run flag and the notification card's app list (package names only) and tap choice, in SharedPreferences. |
+| `Store` | The ordered home items (with the widgets sized by hand), whether the helper declined the Flashlight replacement, the lock flag with its PIN salt/hash (kept after unlocking), the theme, icon style, paging and touch setting, the first-run flag and the notification card's app list (package names only) and tap choice, in SharedPreferences. |
 | `Pin` | PIN validation (4-8 digits), salted SHA-256 hash, constant-time compare, and the fixed reset PIN. Same as SeniorAlert's and SeniorPhone's. Pure. |
 | `PinDialog` | Choose a PIN (twice) when locking; enter it when unlocking. The unlock prompt closes after 5 s without typing. |
 | `Ui` | Shared buttons, helper-screen frame and dialogs (`confirm`, and `choose` for more than one action; every dialog, the PIN prompt too, on `dialogCard`, outlined like the tiles so it has an edge on the dimmed screen), so every screen looks alike. Resolves every colour through the chosen theme (`Ui.color`, `Ui.applyTheme`). |
@@ -121,6 +125,40 @@ page area turns the page, left to the next, right to the previous.
   The Arrange screen keeps its own Previous / Next buttons.
 - In `Store` (`paging`, absent = Buttons), the backup (`"paging"`, absent =
   Buttons) and automation (`SET_PAGING`).
+
+## Accidental touches
+
+Settings → Touch, for fingers that brush the screen by accident. Two values
+(`Touch.Setting`): **Ignore sliding fingers** (off by default) and **Shortest
+press** in milliseconds (0 by default: every tap counts). Above 0, sliding is
+ignored too, or a slow slide would pass as a long press; the switch then gives
+way to a line saying so. Milliseconds and not presets, because only a trial
+with the senior's own finger can find the value; `TouchTrial` shows it, too
+short presses included.
+
+- **How** (`TouchGuard`). Every activity and dialog passes its touches through
+  a guard. The touch goes to the views as always, so scrolling, flings, page
+  swipes, long presses and text fields do not change. A finger that moved more
+  than 24dp or lifted too early must not tap: Android posts a view's click when
+  the finger lifts, and `cancelPendingInputEvents` on the window takes it back
+  before it runs. Buttons inside hosted widgets are views of the same window,
+  so this reaches them. Lists click their rows another way; there the lift is
+  passed on as a cancel, unless the finger scrolled.
+- **The touch's own times** (`MotionEvent`) decide, not a timer: at 100 to
+  150 ms a busy phone would get a timer wrong.
+- **Exceptions** (`Touch.Rule`). Settings → Touch itself always takes a normal
+  tap, so no value locks the helper out. PIN prompts ignore sliding only. A
+  view with a long press of its own (tiles while unlocked) needs at most
+  200 ms, half of Android's long-press time.
+- **Accessibility.** Clicks from a screen reader, switch or keyboard are no
+  touches and always work; while touch exploration is on the guard is off,
+  since a double tap may arrive as a very short touch.
+- **Not covered:** the keyboard, Android's own dialogs, the notification shade
+  and other apps; they are not our windows.
+- **The other Senior apps** read the setting from `LockProvider`
+  (`touch_ignore_sliding`, `touch_hold_ms`) and follow every change.
+- In `Store`, the backup (`"ignoreSliding"`, `"shortestPress"`; absent = off
+  and 0, out of range = malformed) and automation (`SET_TOUCH`).
 
 ## Order
 
@@ -468,7 +506,8 @@ permission. Installed without the launcher, each app keeps its own lock.
 Automation apps (Trigly, Tasker) send `app.phueber.seniorlauncher.action.LOCK`
 / `UNLOCK` (extra `pin`), `SET_THEME` (extra `theme`), `SET_ICONS` (extra
 `style`: round or designed), `MESSAGES_TAP` (extra `action`: open,
-open_remove or remove) and `SET_PAGING` (extra `mode`: buttons or swipe) to
+open_remove or remove), `SET_PAGING` (extra `mode`: buttons or swipe) and
+`SET_TOUCH` (extras `shortest_press` in ms, `ignore_sliding`: on or off) to
 `AutomationReceiver`. Broadcasts, not activities: nothing needs to appear on
 screen, and a broadcast from the background needs no overlay permission. The
 extras are strings because that is all such apps can send; `Automation` drops
@@ -506,7 +545,7 @@ for itself, and the launcher can do all of them in one file.
   with nothing changed. Missing fields take their defaults.
 - **The launcher's settings** (`LauncherBackup`): the home items in order,
   the colours, the icon style (absent in older files: Round), the paging
-  (absent: Buttons), the
+  (absent: Buttons), the touch setting (absent: every tap counts), the
   messages card's apps (absent when never chosen) and its tap choice
   (absent: Open).
   Apps by launcher activity, with their name for the "not found" list; on

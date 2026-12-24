@@ -289,7 +289,7 @@ public final class Ui {
      * scroll. Returns the shown dialog so the caller can dismiss it.
      */
     public static Dialog message(Activity a, CharSequence text) {
-        Dialog d = new Dialog(a);
+        Dialog d = new TouchDialog(a);
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -358,7 +358,7 @@ public final class Ui {
      * after the dialog closes.
      */
     public static Dialog choose(Activity a, CharSequence question, Choice... choices) {
-        Dialog d = new Dialog(a);
+        Dialog d = new TouchDialog(a);
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);

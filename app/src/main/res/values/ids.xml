@@ -6,4 +6,6 @@
     <!-- Small widget tiles that pass taps to the widget's one button (HomeActivity.forwardTaps). -->
     <item name="widget_tap_check" type="id" />
     <item name="widget_tap_on" type="id" />
+    <!-- A view with its own Touch.Rule (TouchGuard.rule). -->
+    <item name="touch_rule" type="id" />
 </resources>

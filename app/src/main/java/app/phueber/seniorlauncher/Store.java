@@ -35,6 +35,9 @@ public final class Store {
     private static final String K_NOTE_TAP = "note_tap";
     /** How the home screen turns pages (Paging.Mode); absent means Buttons. */
     private static final String K_PAGING = "paging";
+    /** Which touches count as a tap, in all Senior apps (Touch.Setting); absent means Normal. */
+    private static final String K_TOUCH_SLIDING = "touch_ignore_sliding";
+    private static final String K_TOUCH_HOLD = "touch_hold_ms";
     /** The helper said no to turning the Flashlight tile into its button: do not ask again. */
     private static final String K_LIGHT_DECLINED = "light_declined";
 
@@ -167,14 +170,14 @@ public final class Store {
     }
 
     /**
-     * Replaces the home screen, the colours, the icon style, the paging, the notification card's apps and tap
+     * Replaces the home screen, the colours, the icon style, the paging, the touch setting, the notification card's apps and tap
      * at once with a restored backup (null apps: never chosen). The lock and
      * its PIN stay as they are. Marks the first run as done, so the default
      * tiles are not added on top.
      */
     public synchronized void restore(List<HomeItem> items, Set<Integer> sizedByHand, Palette.Theme theme,
                                      IconShape.Style icons, Set<String> notificationApps,
-                                     NoteTap.Choice noteTap, Paging.Mode paging) {
+                                     NoteTap.Choice noteTap, Paging.Mode paging, Touch.Setting touch) {
         StringBuilder sizedIds = new StringBuilder();
         for (int id : new TreeSet<>(sizedByHand)) {
             if (sizedIds.length() > 0) sizedIds.append(',');
@@ -187,10 +190,13 @@ public final class Store {
                 .putString(K_ICONS, icons.name())
                 .putString(K_NOTE_TAP, noteTap.name())
                 .putString(K_PAGING, paging.name())
+                .putBoolean(K_TOUCH_SLIDING, touch.slidingChoice())
+                .putInt(K_TOUCH_HOLD, touch.holdMs)
                 .putBoolean(K_SEEDED, true);
         if (notificationApps == null) e.remove(K_NOTE_APPS);
         else e.putString(K_NOTE_APPS, joinPackages(notificationApps));
         e.commit();
+        LockProvider.notifyChanged(app); // the other apps follow the touch setting
     }
 
     private Set<Integer> sized() {
@@ -369,6 +375,15 @@ public final class Store {
 
     public synchronized void setPaging(Paging.Mode mode) {
         prefs.edit().putString(K_PAGING, mode.name()).commit();
+    }
+
+    public synchronized Touch.Setting touch() {
+        return new Touch.Setting(prefs.getBoolean(K_TOUCH_SLIDING, false), prefs.getInt(K_TOUCH_HOLD, 0));
+    }
+
+    public synchronized void setTouch(Touch.Setting s) {
+        prefs.edit().putBoolean(K_TOUCH_SLIDING, s.slidingChoice()).putInt(K_TOUCH_HOLD, s.holdMs).commit();
+        LockProvider.notifyChanged(app); // the other apps follow
     }
 
     /**
