@@ -47,6 +47,12 @@ public final class UpdatesActivity extends HelperActivity {
         render(); // "may install" may have changed in the phone's settings
     }
 
+    /** Takes Android's question off the screen: this one comes to the front and, being locked, closes. */
+    void closeQuestion() {
+        startActivity(new Intent(this, UpdatesActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+    }
+
     void render() {
         if (isFinishing() || isDestroyed()) return;
         content.removeAllViews();

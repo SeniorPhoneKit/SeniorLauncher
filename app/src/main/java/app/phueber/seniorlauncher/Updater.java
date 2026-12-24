@@ -17,6 +17,7 @@ import android.media.AudioPlaybackConfiguration;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
 
 import java.io.ByteArrayOutputStream;
@@ -56,7 +57,7 @@ final class Updater {
     private static final int TIMEOUT_MS = 20_000;
     private static final int MAX_ANSWER = 1024 * 1024;
     /** A question from Android left unanswered this long is dropped. */
-    private static final long ANSWER_MINUTES = 5;
+    private static final long ANSWER_MS = 5 * 60_000L;
 
     private static final ExecutorService THREAD = Executors.newSingleThreadExecutor();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
@@ -406,7 +407,7 @@ final class Updater {
                 s.commit(PendingIntent.getBroadcast(c, id, new Intent(c, UpdateResult.class), flags).getIntentSender());
             }
             while (true) {
-                Intent answer = answers.poll(ANSWER_MINUTES, TimeUnit.MINUTES);
+                Intent answer = answer(c, answers);
                 if (answer == null) return R.string.updates_not_confirmed;
                 int status = answer.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
                 if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
@@ -424,6 +425,25 @@ final class Updater {
             results.remove(id);
             if (!over) abandon(installer, id);
         }
+    }
+
+    /** Android's next word; null when the question stayed unanswered or the phone was locked under it. */
+    private static Intent answer(Context c, BlockingQueue<Intent> answers) throws InterruptedException {
+        Store store = new Store(c);
+        boolean unlocked = !store.locked();
+        long end = SystemClock.elapsedRealtime() + ANSWER_MS;
+        while (SystemClock.elapsedRealtime() < end) {
+            Intent answer = answers.poll(1, TimeUnit.SECONDS);
+            if (answer != null) return answer;
+            if (unlocked && store.locked()) { // by automation or SeniorNav's pattern
+                MAIN.post(() -> {
+                    UpdatesActivity a = screen;
+                    if (a != null) a.closeQuestion();
+                });
+                return null;
+            }
+        }
+        return null;
     }
 
     private static void abandon(PackageInstaller installer, int id) {
