@@ -27,7 +27,8 @@ import android.os.Bundle;
  * so the lock is in use even while unlocked). Newer versions add which touches
  * count as a tap, for all Senior apps alike (Touch.Setting); readers look these
  * up by name: "touch_ignore_sliding" (0/1, 1 also whenever a shortest press is
- * set) and "touch_hold_ms" (0 to 1000).
+ * set) and "touch_hold_ms" (0 to 1000), and "theme", the colours (the name of a
+ * Palette.Theme), which SeniorPhone takes over.
  * Observers of that uri are notified on every change.
  * call(STATE, "unlock", pin, null) -> Bundle with boolean "unlocked".
  * call(STATE, "nav_lock" / "nav_unlock", null, null), SeniorNav only ->
@@ -41,6 +42,7 @@ public final class LockProvider extends ContentProvider {
     public static final String COLUMN_HAS_PIN = "has_pin";
     public static final String COLUMN_TOUCH_SLIDING = "touch_ignore_sliding";
     public static final String COLUMN_TOUCH_HOLD = "touch_hold_ms";
+    public static final String COLUMN_THEME = "theme";
     public static final String METHOD_UNLOCK = "unlock";
     public static final String METHOD_NAV_LOCK = "nav_lock";
     public static final String METHOD_NAV_UNLOCK = "nav_unlock";
@@ -56,13 +58,14 @@ public final class LockProvider extends ContentProvider {
     public Cursor query(Uri uri, String[] projection, String selection, String[] args, String sort) {
         Context c = getContext();
         MatrixCursor cursor = new MatrixCursor(new String[] {COLUMN_LOCKED, COLUMN_HAS_PIN,
-                COLUMN_TOUCH_SLIDING, COLUMN_TOUCH_HOLD});
+                COLUMN_TOUCH_SLIDING, COLUMN_TOUCH_HOLD, COLUMN_THEME});
         Store store = c == null ? null : new Store(c);
         Touch.Setting touch = store == null ? Touch.Setting.NORMAL : store.touch();
         cursor.addRow(new Object[] {
                 store != null && store.locked() ? 1 : 0,
                 store != null && store.hasPin() ? 1 : 0,
-                touch.ignoresSliding() ? 1 : 0, touch.holdMs});
+                touch.ignoresSliding() ? 1 : 0, touch.holdMs,
+                (store == null ? Palette.Theme.LIGHT : store.theme()).name()});
         return cursor;
     }
 
@@ -96,7 +99,7 @@ public final class LockProvider extends ContentProvider {
         return out;
     }
 
-    /** Called by Store whenever the lock or the touch setting changes. */
+    /** Called by Store whenever the lock, the touch setting or the colours change. */
     static void notifyChanged(Context c) {
         try {
             c.getContentResolver().notifyChange(STATE, null);

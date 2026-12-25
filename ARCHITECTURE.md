@@ -68,7 +68,7 @@ separate app, not part of this one.
 | `Flashlight` | Pure: SeniorLight's package, widget provider and launcher alias; finds its tile, replaces it in place with the widget, tells whether it is on home as tile or widget. Unit tested. See "Flashlight". |
 | `DefaultApps` | On first run, adds tiles for the default phone, messages, camera, photos, contacts and browser apps. |
 | `Order` | Pure: moves one item to a place counted among the shown items; hidden items keep their place. Unit tested. |
-| `LockProvider` | Tells SeniorPhone, SeniorAlert and SeniorNav whether the home screen is locked and whether a PIN is set, shares the touch setting, lifts the lock for them when given the PIN, and locks/unlocks without the PIN for SeniorNav's volume-button pattern. |
+| `LockProvider` | Tells SeniorPhone, SeniorAlert and SeniorNav whether the home screen is locked and whether a PIN is set, shares the touch setting and the colours, lifts the lock for them when given the PIN, and locks/unlocks without the PIN for SeniorNav's volume-button pattern. |
 | `NavLock` | Pure: only SeniorNav may lock and unlock without the PIN, and locking needs a stored PIN. Unit tested. |
 | `AutomationReceiver` | Commands from automation apps (lock, unlock, theme, icon style, messages tap, paging, touch) by broadcast; goes through `Store` like Settings. |
 | `Automation` | Pure: the automation action and extra names, and the lenient parsing of their string extras. Unit tested. |
@@ -492,7 +492,9 @@ unlock it in place with the PIN, through `call(STATE, "unlock", pin)`, which
 answers `unlocked` true/false; the helper never has to go back to the home
 screen. A second column, `has_pin` 0/1, says whether a PIN is stored, i.e.
 whether the lock is in use at all (SeniorNav hides its bar while the lock is
-in use but open, and only then).
+in use but open, and only then). The column `theme` (a `Palette.Theme` name) is
+the chosen colours: SeniorPhone takes them over, so one choice colours both.
+SeniorAlert and SeniorNav have only the Light look and do not read it.
 
 **SeniorNav's volume-button pattern.** The helper can record a pattern of
 volume presses in SeniorNav; pressing it locks or unlocks. SeniorNav calls

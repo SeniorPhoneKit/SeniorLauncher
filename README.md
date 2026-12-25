@@ -104,6 +104,7 @@ Needs Android 8.0 or newer.
   shown; only the list of chosen apps is saved.
 - **Settings → Colours**: Light, Dark, High contrast (white on black), or
   Colourful (each tile in its app's colour). Pick whatever is easiest to read.
+  SeniorPhone uses the same colours.
 - **Settings → App icons**: Round (every app icon a filled circle, the
   default) or As designed (each app's own shape).
 - **Settings → Turn pages**: Buttons (Previous / Next, the default) or Swipe
@@ -286,7 +287,7 @@ Benötigt Android 8.0 oder neuer.
   nur die Liste der gewählten Apps.
 - **Einstellungen → Farben**: Hell, Dunkel, Hoher Kontrast (weiß auf schwarz)
   oder Bunt (jede Kachel in der Farbe ihrer App). Wählen Sie, was am besten zu lesen
-  ist.
+  ist. SeniorPhone übernimmt die Farben.
 - **Einstellungen → App-Symbole**: Rund (jedes App-Symbol ein gefüllter
   Kreis, die Voreinstellung) oder Original (die eigene Form jeder App).
 - **Einstellungen → Seiten blättern**: Tasten (Vorige / Weiter, die

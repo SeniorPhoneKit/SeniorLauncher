@@ -199,7 +199,7 @@ public final class Store {
         if (notificationApps == null) e.remove(K_NOTE_APPS);
         else e.putString(K_NOTE_APPS, joinPackages(notificationApps));
         e.commit();
-        LockProvider.notifyChanged(app); // the other apps follow the touch setting
+        LockProvider.notifyChanged(app); // the other apps follow the touch setting and the colours
     }
 
     private Set<Integer> sized() {
@@ -362,6 +362,7 @@ public final class Store {
 
     public synchronized void setTheme(Palette.Theme theme) {
         prefs.edit().putString(K_THEME, theme.name()).commit();
+        LockProvider.notifyChanged(app); // SeniorPhone takes them over
     }
 
     public synchronized IconShape.Style iconStyle() {
