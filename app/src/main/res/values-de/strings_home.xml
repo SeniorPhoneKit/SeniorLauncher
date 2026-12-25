@@ -13,6 +13,8 @@
     <string name="home_empty_locked">Hier sind noch keine Apps.</string>
     <string name="home_tile_question">„%1$s“</string>
     <string name="home_move">Verschieben</string>
+    <!-- The flashlight tile, when its full name does not fit on one line -->
+    <string name="home_light_short">Lampe</string>
     <string name="home_tile_action">Verschieben oder entfernen</string>
     <string name="home_locked_desc">Die Einstellungen sind gesperrt. Zum Entsperren mit der PIN gedrückt halten.</string>
     <string name="home_unlock">Entsperren</string>

@@ -91,7 +91,9 @@ public class HomeActivity extends Activity {
     private SharedPreferences prefs;
 
     private TextView clock;
-    private TextView date;
+    /** A tile's label shrinks to this before it takes a second line. */
+    private static final int LABEL_MIN_DP = 17;
+    private FitText date;
     private BatteryView battery;
     private LinearLayout helperBar;
     /** Next to the clock: holds the padlock while locked. */
@@ -522,13 +524,12 @@ public class HomeActivity extends Activity {
         slp.setMarginStart(Ui.dp(this, 4));
         clockRow.addView(lockSlot, slp);
         left.addView(clockRow);
-        date = Ui.text(this, "", 22);
+        date = new FitText(this, 16, 22, 16);
         // One line: a long weekday and month next to the battery box would push
         // the date onto two. It shrinks a little instead, never below a still
-        // large 16sp, and only then is the month cut off.
+        // large 16sp, and then the month is written short ("25. Dez.").
         date.setMaxLines(1);
         date.setEllipsize(TextUtils.TruncateAt.END);
-        date.setAutoSizeTextTypeUniformWithConfiguration(16, 22, 1, TypedValue.COMPLEX_UNIT_SP);
         left.addView(date);
         LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
@@ -549,16 +550,21 @@ public class HomeActivity extends Activity {
                 DateFormat.getBestDateTimePattern(loc, h24 ? "Hm" : "hm"), now));
         // "Sunday, 8 November" with the weekday bold, like Bleta: the weekday is
         // what a senior most often wants to know.
-        String full = DateFormat.format(
-                DateFormat.getBestDateTimePattern(loc, "EEEEdMMMM"), now).toString();
-        String weekday = DateFormat.format("EEEE", now).toString();
+        date.setWordings(dateText(loc, "EEEEdMMMM", now), dateText(loc, "EEEEdMMM", now),
+                dateText(loc, "EEEdMMM", now));
+        date.setContentDescription(dateText(loc, "EEEEdMMMM", now).toString());
+    }
+
+    private static CharSequence dateText(Locale loc, String skeleton, Calendar now) {
+        String full = DateFormat.format(DateFormat.getBestDateTimePattern(loc, skeleton), now).toString();
+        String weekday = DateFormat.format(skeleton.startsWith("EEEE") ? "EEEE" : "EEE", now).toString();
         SpannableString s = new SpannableString(full);
         int at = full.indexOf(weekday);
         if (at >= 0 && !weekday.isEmpty()) {
             s.setSpan(new StyleSpan(Typeface.BOLD), at, at + weekday.length(),
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
-        date.setText(s);
+        return s;
     }
 
     // ---------------------------------------------------------------- helper bar
@@ -882,6 +888,16 @@ public class HomeActivity extends Activity {
     }
 
     /**
+     * A tile's name. One long word ("Einstellungen") gets a little smaller before
+     * it is broken over two lines, which would take the second line off the icon.
+     */
+    private FitText label(CharSequence name) {
+        FitText t = new FitText(this, LABEL_MIN_DP, Ui.TEXT_BUTTON, Ui.TEXT_BUTTON);
+        t.setWordings(name);
+        return t;
+    }
+
+    /**
      * A 1x1 widget dressed as an app tile: the same card, the widget where the
      * icon would be, and its name below, so it reads as one more tile. Touches go
      * to the widget itself (it decides what a tap does); the card is not a button.
@@ -893,13 +909,34 @@ public class HomeActivity extends Activity {
         t.setGravity(Gravity.CENTER_HORIZONTAL);
         int p = Ui.dp(this, 10);
         t.setPadding(p, p, p, Ui.dp(this, 8));
+        t.setClipToPadding(false); // the label is wider than the icon
         boolean coloured = Palette.colouredTiles(shownTheme);
         int fill = coloured ? Palette.tileColor(widgetId) : 0;
         t.setBackground(widgetCard(fill));
-        t.addView(hostView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        // In a frame: a LinearLayout ignores negative margins on a weighted child.
+        FrameLayout place = new FrameLayout(this);
+        FrameLayout.LayoutParams hlp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        if (Flashlight.isWidget(Widgets.provider(this, widgetId))) {
+            // Our own button, as big as the app icons beside it: without the
+            // padding Android puts around every widget and the 4dp in the
+            // widget's own layout (meant for other home screens).
+            hostView.setPadding(0, 0, 0, 0);
+            int own = -Ui.dp(this, Flashlight.WIDGET_PADDING_DP);
+            hlp.setMargins(own, own, own, own);
+        }
+        place.addView(hostView, hlp);
+        t.addView(place, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
         String name = Widgets.label(this, widgetId);
-        TextView text = Ui.text(this, name != null ? name : "", Ui.TEXT_BUTTON);
+        FitText text;
+        if (Flashlight.isWidget(Widgets.provider(this, widgetId))) {
+            // "Lampe" as big as the other names, rather than a small "Taschenlampe".
+            text = new FitText(this, Integer.MAX_VALUE, Ui.TEXT_BUTTON, Ui.TEXT_BUTTON);
+            text.setWordings(name != null ? name : "", getString(R.string.home_light_short));
+        } else {
+            text = label(name != null ? name : "");
+        }
         if (coloured) {
             text.setTextColor(Palette.ON_COLOR);
             text.setTypeface(Typeface.DEFAULT_BOLD);
@@ -912,6 +949,9 @@ public class HomeActivity extends Activity {
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tlp.topMargin = Ui.dp(this, 4);
+        // Wider than the icon: a long word may use the card up to 4dp from its edge.
+        tlp.setMarginStart(-Ui.dp(this, 6));
+        tlp.setMarginEnd(-Ui.dp(this, 6));
         t.addView(text, tlp);
 
         // A widget with one button (SeniorLight's) gets the whole tile as its
@@ -1040,6 +1080,7 @@ public class HomeActivity extends Activity {
         t.setGravity(Gravity.CENTER_HORIZONTAL);
         int p = Ui.dp(this, 10);
         t.setPadding(p, p, p, Ui.dp(this, 8));
+        t.setClipToPadding(false); // the label is wider than the icon
         Drawable d = AppInfo.icon(this, shown);
         boolean coloured = Palette.colouredTiles(shownTheme);
         if (coloured) {
@@ -1088,7 +1129,7 @@ public class HomeActivity extends Activity {
         icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         t.addView(icon, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
-        TextView text = Ui.text(this, name, Ui.TEXT_BUTTON);
+        FitText text = label(name);
         if (coloured) {
             text.setTextColor(Palette.ON_COLOR);
             text.setTypeface(Typeface.DEFAULT_BOLD);
@@ -1103,6 +1144,9 @@ public class HomeActivity extends Activity {
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tlp.topMargin = Ui.dp(this, 4);
+        // Wider than the icon: a long word may use the card up to 4dp from its edge.
+        tlp.setMarginStart(-Ui.dp(this, 6));
+        tlp.setMarginEnd(-Ui.dp(this, 6));
         t.addView(text, tlp);
         return t;
     }

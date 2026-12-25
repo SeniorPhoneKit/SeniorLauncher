@@ -13,6 +13,8 @@
     <string name="home_empty_locked">No apps here yet.</string>
     <string name="home_tile_question">“%1$s”</string>
     <string name="home_move">Move</string>
+    <!-- The flashlight tile, when its full name does not fit on one line -->
+    <string name="home_light_short">Light</string>
     <string name="home_tile_action">Move or remove</string>
     <string name="home_locked_desc">Settings are locked. Press and hold to unlock with the PIN.</string>
     <string name="home_unlock">Unlock</string>

@@ -25,6 +25,9 @@ final class Flashlight {
      */
     static final String LAUNCHER = PACKAGE + "/" + PACKAGE + ".IconOff";
 
+    /** The padding in SeniorLight's widget layout. */
+    static final int WIDGET_PADDING_DP = 4;
+
     /** Whether this flattened launcher activity is one of SeniorLight's. */
     static boolean isApp(String component) {
         return component != null && component.startsWith(PACKAGE + "/");

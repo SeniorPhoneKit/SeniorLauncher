@@ -64,6 +64,7 @@ separate app, not part of this one.
 | `ArrangeActivity` | A picture of the home screen, one page at a time (`PageLayout`, `Pages.layout`): tap an item to pick it, tap another item or a free cell to put it there, Previous / Next to reach another page, Remove while something is picked. From Settings, or from Move on a tile's long press (that tile starts picked). Never while locked: closes itself when locked. |
 | `Widgets` | The one `AppWidgetHost`: creates, sizes and deletes widget views; turns a provider's declaration into a `WidgetRows.Spec` (dp). |
 | `AppInfo` | Label, icon, launchability and launch of an app tile, via `LauncherApps`. A tile whose launcher activity was disabled follows the app's only remaining one (SeniorLight swaps icon aliases to show the light's state). |
+| `FitText`, `TextFit` | A text kept on one line: the date shrinks to 16dp, then writes the month short, then the weekday too; a tile's label shrinks to 17dp before a long word ("Einstellungen") breaks in two, which would take the second line off the icon. Chosen while measuring. `TextFit` is pure and unit tested. |
 | `Flashlight` | Pure: SeniorLight's package, widget provider and launcher alias; finds its tile, replaces it in place with the widget, tells whether it is on home as tile or widget. Unit tested. See "Flashlight". |
 | `DefaultApps` | On first run, adds tiles for the default phone, messages, camera, photos, contacts and browser apps. |
 | `Order` | Pure: moves one item to a place counted among the shown items; hidden items keep their place. Unit tested. |
@@ -297,7 +298,10 @@ redrawn through `AppWidgetManager` and always right. So the launcher shows
 SeniorLight only as that widget, small (one cell), dressed like any small
 widget: card and its label ("Flashlight" / "Taschenlampe") below, which reads
 in all four themes (the disc is opaque; in Colourful the card takes the cycle
-colour).
+colour). It is shown without Android's widget padding and the 4dp of its own
+layout (`WIDGET_PADDING_DP`), so the disc is as big as the app icons beside it.
+When the name does not fit on one line at full size, the tile says "Light" /
+"Lampe"; TalkBack still reads the full name.
 
 - **Replace.** On every resume and when the lock opens, `HomeActivity` looks
   for a SeniorLight tile (any of its components, `Flashlight.tile`). It binds
