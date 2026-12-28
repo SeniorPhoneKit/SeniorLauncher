@@ -14,8 +14,8 @@ English and German. The app follows the phone's language.
 ## What you see
 
 <p>
-  <img src="docs/screenshots/home.png" width="30%" alt="The home screen in the dark theme, locked: time, date and battery at the top, a missed call from Anna in the messages card, big tiles for Phone, Contacts, Alarm and Flashlight, and SeniorNav's Back and Home bar at the bottom">
-  <img src="docs/screenshots/home-unlocked.png" width="30%" alt="The same home screen unlocked, for the helper: Apps, Widgets and Settings buttons appear under the time and battery">
+  <img src="docs/pictures/home.png" width="30%" alt="The home screen in the dark theme, locked: time, date and battery at the top, a missed call from Anna in the messages card, big tiles for Phone, Contacts, Alarm and Flashlight, and SeniorNav's Back and Home bar at the bottom">
+  <img src="docs/pictures/home-unlocked.png" width="30%" alt="The same home screen unlocked, for the helper: Apps, Widgets and Settings buttons appear under the time and battery">
 </p>
 
 - **Time and date** in large letters.
@@ -27,7 +27,7 @@ English and German. The app follows the phone's language.
   - blue box with a lightning bolt, "Charging": plugged in and charging
   - green box with a lightning bolt, "Full": plugged in and full
 
-  <img src="docs/screenshots/battery.png" width="60%" alt="The four battery boxes: 85 % on battery in a green-bordered box, 12 % Please charge in red, 60 % Charging in blue with a lightning bolt, 100 % Full in green with a lightning bolt">
+  <img src="docs/pictures/battery.png" width="60%" alt="The four battery boxes: 85 % on battery in a green-bordered box, 12 % Please charge in red, 60 % Charging in blue with a lightning bolt, 100 % Full in green with a lightning bolt">
 
 - **Tiles**, two side by side, three rows per page. A tap opens the app.
 - **Widgets** from other apps (a clock, the weather…) can sit between the
@@ -61,9 +61,9 @@ Needs Android 8.0 or newer.
 ## Setting it up (for the helper)
 
 <p>
-  <img src="docs/screenshots/apps.png" width="30%" alt="Apps screen: search, and every app with Add or On home">
-  <img src="docs/screenshots/widgets.png" width="30%" alt="Widgets screen: the messages card on the home screen, with the apps it shows, its size and what a tap on a message does">
-  <img src="docs/screenshots/settings.png" width="30%" alt="Settings screen: Lock at the top, then the four colour themes and the app icon style">
+  <img src="docs/pictures/apps.png" width="30%" alt="Apps screen: search, and every app with Add or On home">
+  <img src="docs/pictures/widgets.png" width="30%" alt="Widgets screen: the messages card on the home screen, with the apps it shows, its size and what a tap on a message does">
+  <img src="docs/pictures/settings.png" width="30%" alt="Settings screen: Lock at the top, then the four colour themes and the app icon style">
 </p>
 
 - **Apps** lists every app. **Add** puts it on the home screen, **On home ✓**
