@@ -62,8 +62,8 @@ Needs Android 8.0 or newer.
 
 <p>
   <img src="docs/screenshots/apps.png" width="30%" alt="Apps screen: search, and every app with Add or On home">
-  <img src="docs/screenshots/widgets.png" width="30%" alt="Widgets screen: the widgets on the home screen with their size and Remove, and Add a widget below">
-  <img src="docs/screenshots/settings.png" width="30%" alt="Settings screen: Lock at the top, then the four colour themes">
+  <img src="docs/screenshots/widgets.png" width="30%" alt="Widgets screen: the messages card on the home screen, with the apps it shows, its size and what a tap on a message does">
+  <img src="docs/screenshots/settings.png" width="30%" alt="Settings screen: Lock at the top, then the four colour themes and the app icon style">
 </p>
 
 - **Apps** lists every app. **Add** puts it on the home screen, **On home ✓**
