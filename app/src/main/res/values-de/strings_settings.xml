@@ -26,7 +26,7 @@
     <string name="touch_shorter">− Kürzer</string>
     <string name="touch_longer">+ Länger</string>
     <string name="touch_vibrate">Bei Berührung vibrieren</string>
-    <string name="touch_vibrate_explain">Ein kurzes Vibrieren bei jedem Druck, der zählt. Wenn Sie nichts spüren, schalten Sie in den Einstellungen des Telefons die Vibration bei Berührung ein.</string>
+    <string name="touch_vibrate_explain">Ein kurzes Vibrieren bei jedem Druck, der zählt.</string>
     <string name="touch_trial">Zum Ausprobieren hier drücken</string>
     <string name="touch_trial_counts">Letzter Druck: %1$d ms, zählt</string>
     <string name="touch_trial_short">Letzter Druck: %1$d ms, zu kurz</string>

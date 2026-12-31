@@ -117,8 +117,8 @@ Needs Android 8.0 or newer.
   whether it counts. It applies to tiles, buttons, questions and the widgets on
   the home screen, and the other Senior apps follow it. Typing the PIN needs no
   long press. **Vibrate on touch** (off by default) gives a short buzz for every
-  press that counts; if you feel nothing, turn on vibration for touch in the
-  phone's own settings.
+  press that counts, also if touch vibration is off in the phone's own
+  settings.
 - **Settings → Lock**: choose a PIN (4 to 8 digits). Afterwards only the
   tiles are left, so nothing can be changed by accident. To unlock, press and
   hold the padlock at the top and enter the PIN; the Phone and Alarm apps
@@ -304,9 +304,8 @@ Benötigt Android 8.0 oder neuer.
   zählt. Das gilt für Kacheln, Tasten, Rückfragen und die Widgets auf dem
   Startbildschirm, und die anderen Senior-Apps richten sich danach. Beim
   Eintippen der PIN ist kein langer Druck nötig. **Bei Berührung vibrieren**
-  (anfangs aus): ein kurzes Vibrieren bei jedem Druck, der zählt; wenn Sie
-  nichts spüren, schalten Sie in den Einstellungen des Telefons die Vibration
-  bei Berührung ein.
+  (anfangs aus): ein kurzes Vibrieren bei jedem Druck, der zählt, auch
+  wenn die Vibration bei Berührung in den Einstellungen des Telefons aus ist.
 - **Einstellungen → Sperren**: eine PIN wählen (4 bis 8 Ziffern). Danach sind
   nur noch die Kacheln da, sodass nichts aus Versehen geändert wird. Zum
   Entsperren das Schloss oben gedrückt halten und die PIN eingeben; die

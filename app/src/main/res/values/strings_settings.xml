@@ -26,7 +26,7 @@
     <string name="touch_shorter">− Shorter</string>
     <string name="touch_longer">+ Longer</string>
     <string name="touch_vibrate">Vibrate on touch</string>
-    <string name="touch_vibrate_explain">A short buzz for every press that counts. If you feel nothing, turn on vibration for touch in the phone\'s settings.</string>
+    <string name="touch_vibrate_explain">A short buzz for every press that counts.</string>
     <string name="touch_trial">Press here to try</string>
     <string name="touch_trial_counts">Last press: %1$d ms, counts</string>
     <string name="touch_trial_short">Last press: %1$d ms, too short</string>

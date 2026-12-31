@@ -165,10 +165,12 @@ short presses included.
 - **Vibrate on touch** (`vibrate`, off by default) is the third value: a short
   tick for every press that counts, when the finger lifts, so a scroll or an
   ignored brush never vibrates. `TouchGuard` looks at the views right after the
-  lift: Android leaves one pressed only if it is about to click it. It uses
-  `performHapticFeedback`, which needs no permission but stays silent when touch
-  vibration is off in the phone's settings (the setting says so). SeniorNav's
-  bar vibrates for every press anyway. SeniorAlert's ringing screen does not
+  lift: Android leaves one pressed only if it is about to click it. It is a
+  40 ms one-shot with the accessibility usage, not `performHapticFeedback`:
+  that one is silent while touch vibration is off in the phone's settings, and
+  a helper who turned this on wants it felt. The phone's main vibration switch
+  still counts. SeniorNav's bar and SeniorPhone's number pad also vibrate while
+  this is off, but then only as the phone's touch vibration allows. SeniorAlert's ringing screen does not
   follow: it never waits for this app.
 - **Not covered:** the keyboard, Android's own dialogs, the notification shade
   and other apps; they are not our windows.
@@ -667,6 +669,7 @@ Settings → Updates installs new versions of the five Senior Kit apps
 
 ## Permissions
 
+- `VIBRATE`: Vibrate on touch (`TouchGuard`).
 - `INTERNET`: updates only (`Updater`); `ACCESS_NETWORK_STATE`: a job that
   waits for Wi-Fi needs it on Android 14+.
 - `REQUEST_INSTALL_PACKAGES`, `UPDATE_PACKAGES_WITHOUT_USER_ACTION`: installing
