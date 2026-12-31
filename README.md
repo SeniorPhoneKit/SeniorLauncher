@@ -116,7 +116,9 @@ Needs Android 8.0 or newer.
   below it, best with the senior's finger: it says how long the press was and
   whether it counts. It applies to tiles, buttons, questions and the widgets on
   the home screen, and the other Senior apps follow it. Typing the PIN needs no
-  long press.
+  long press. **Vibrate on touch** (off by default) gives a short buzz for every
+  press that counts; if you feel nothing, turn on vibration for touch in the
+  phone's own settings.
 - **Settings → Lock**: choose a PIN (4 to 8 digits). Afterwards only the
   tiles are left, so nothing can be changed by accident. To unlock, press and
   hold the padlock at the top and enter the PIN; the Phone and Alarm apps
@@ -174,7 +176,7 @@ broadcast to package `app.phueber.seniorlauncher`. All extras are text.
 | Broadcast | `app.phueber.seniorlauncher.action.SET_ICONS` | `style`: `round` or `designed` | Picks the icon style, like Settings → App icons. |
 | Broadcast | `app.phueber.seniorlauncher.action.MESSAGES_TAP` | `action`: `open`, `open_remove` or `remove` | Picks what a tap on a message does, like Widgets → Messages. |
 | Broadcast | `app.phueber.seniorlauncher.action.SET_PAGING` | `mode`: `buttons` or `swipe` | Picks how pages turn, like Settings → Turn pages. |
-| Broadcast | `app.phueber.seniorlauncher.action.SET_TOUCH` | `shortest_press`: 0 to 1000 (ms); `ignore_sliding`: `on` or `off`; one or both | Sets which touches count, like Settings → Touch. |
+| Broadcast | `app.phueber.seniorlauncher.action.SET_TOUCH` | `shortest_press`: 0 to 1000 (ms); `ignore_sliding`: `on` or `off`; `vibrate`: `on` or `off`; one or more | Sets which touches count and whether they vibrate, like Settings → Touch. |
 
 Spaces and upper/lower case do not matter; anything unreadable is ignored.
 Example in Trigly, lock every night at 22:00: trigger *Time 22:00*, action
@@ -301,7 +303,10 @@ Benötigt Android 8.0 oder neuer.
   der Seniorin oder des Seniors: Es sagt, wie lang der Druck war und ob er
   zählt. Das gilt für Kacheln, Tasten, Rückfragen und die Widgets auf dem
   Startbildschirm, und die anderen Senior-Apps richten sich danach. Beim
-  Eintippen der PIN ist kein langer Druck nötig.
+  Eintippen der PIN ist kein langer Druck nötig. **Bei Berührung vibrieren**
+  (anfangs aus): ein kurzes Vibrieren bei jedem Druck, der zählt; wenn Sie
+  nichts spüren, schalten Sie in den Einstellungen des Telefons die Vibration
+  bei Berührung ein.
 - **Einstellungen → Sperren**: eine PIN wählen (4 bis 8 Ziffern). Danach sind
   nur noch die Kacheln da, sodass nichts aus Versehen geändert wird. Zum
   Entsperren das Schloss oben gedrückt halten und die PIN eingeben; die
@@ -367,7 +372,7 @@ Text.
 | Broadcast | `app.phueber.seniorlauncher.action.SET_ICONS` | `style`: `round` oder `designed` (auch `rund`, `original`) | Wählt die App-Symbole wie Einstellungen → App-Symbole. |
 | Broadcast | `app.phueber.seniorlauncher.action.MESSAGES_TAP` | `action`: `open`, `open_remove` oder `remove` (auch `öffnen`, `entfernen`) | Wählt, was ein Tipp auf eine Nachricht tut, wie Widgets → Nachrichten. |
 | Broadcast | `app.phueber.seniorlauncher.action.SET_PAGING` | `mode`: `buttons` oder `swipe` (auch `tasten`, `wischen`) | Wählt, wie geblättert wird, wie Einstellungen → Seiten blättern. |
-| Broadcast | `app.phueber.seniorlauncher.action.SET_TOUCH` | `shortest_press`: 0 bis 1000 (ms); `ignore_sliding`: `on` oder `off` (auch `an`, `aus`); eins oder beide | Legt fest, welche Berührungen zählen, wie Einstellungen → Berühren. |
+| Broadcast | `app.phueber.seniorlauncher.action.SET_TOUCH` | `shortest_press`: 0 bis 1000 (ms); `ignore_sliding`: `on` oder `off` (auch `an`, `aus`); `vibrate`: ebenso; eins oder mehrere | Legt fest, welche Berührungen zählen und ob das Telefon dabei vibriert, wie Einstellungen → Berühren. |
 
 Leerzeichen und Groß-/Kleinschreibung sind egal; Unlesbares wird ignoriert.
 Beispiel in Trigly, jeden Abend um 22:00 sperren: Auslöser *Zeit 22:00*,

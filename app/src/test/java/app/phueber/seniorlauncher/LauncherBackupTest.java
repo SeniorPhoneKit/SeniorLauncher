@@ -43,7 +43,7 @@ public class LauncherBackupTest {
     /** Through the file and back, as a restore sees it. */
     private static LauncherBackup.Settings roundTrip(Set<String> noteApps) throws Exception {
         Map<String, Object> s = LauncherBackup.export(savedHome(), new TreeSet<>(Collections.singleton(7)),
-                "DARK", IconShape.Style.DESIGNED, Paging.Mode.SWIPE, new Touch.Setting(true, 125), noteApps, NoteTap.Choice.OPEN_REMOVE, SAVED_PHONE);
+                "DARK", IconShape.Style.DESIGNED, Paging.Mode.SWIPE, new Touch.Setting(true, 125, true), noteApps, NoteTap.Choice.OPEN_REMOVE, SAVED_PHONE);
         String file = Backup.writeOne("2026-11-23T10:00:00Z", Backup.LAUNCHER, "0.0.3", s);
         return LauncherBackup.read(Backup.settingsFor(file, Backup.LAUNCHER));
     }
@@ -59,7 +59,7 @@ public class LauncherBackupTest {
         assertEquals("DARK", s.theme);
         assertEquals(IconShape.Style.DESIGNED, s.icons);
         assertEquals(Paging.Mode.SWIPE, s.paging);
-        assertEquals(new Touch.Setting(true, 125), s.touch);
+        assertEquals(new Touch.Setting(true, 125, true), s.touch);
         assertEquals(NoteTap.Choice.OPEN_REMOVE, s.noteTap);
         assertEquals(new TreeSet<>(Arrays.asList("com.chat", "com.phone")), s.notificationApps);
         LauncherBackup.Plan p = LauncherBackup.plan(s, Collections.emptyList(), c -> c, id -> null);
@@ -144,6 +144,7 @@ public class LauncherBackupTest {
         assertMalformedTouch("shortestPress", -1L);
         assertMalformedTouch("shortestPress", 1001L);
         assertMalformedTouch("ignoreSliding", "on");
+        assertMalformedTouch("vibrate", "on");
         Map<String, Object> m = settings("[]");
         m.put("shortestPress", 1000L);
         assertEquals(1000, LauncherBackup.read(m).touch.holdMs);

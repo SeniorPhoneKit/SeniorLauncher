@@ -27,7 +27,7 @@ separate app, not part of this one.
 | `HomeActivity` | The home screen: header (time, date, `BatteryView`), helper bar or padlock, one page of the grid (in a `SwipePager`), pager bar or page dots. Rebuilds only when what is visible changed. |
 | `Paging` | Pure: Buttons or Swipe, and the swipe rules: when a touch becomes a swipe, when a swipe turns the page, which page. Unit tested. |
 | `SwipePager` | Holds the grid; in swipe mode takes over a clearly sideways touch from the tiles and turns the page, with the slide. Scrollable for TalkBack. |
-| `Touch` | Pure: the touch setting (ignore sliding, shortest press in ms) and whether one finger may tap. The same class in every Senior app. Unit tested. See "Accidental touches". |
+| `Touch` | Pure: the touch setting (ignore sliding, shortest press in ms, vibrate) and whether one finger may tap. The same class in every Senior app. Unit tested. See "Accidental touches". |
 | `TouchGuard`, `TouchDialog` | Applies `Touch` to one window: every activity and every dialog. The same classes in every Senior app. |
 | `TouchSection`, `TouchTrial` | Settings → Touch: the setting, and the field that says how long the last press was and whether it counts. |
 | `TouchSetting` | Where this app gets the setting from: the `Store`. |
@@ -137,7 +137,7 @@ page area turns the page, left to the next, right to the previous.
 
 ## Accidental touches
 
-Settings → Touch, for fingers that brush the screen by accident. Two values
+Settings → Touch, for fingers that brush the screen by accident. Two of its values
 (`Touch.Setting`): **Ignore sliding fingers** (off by default) and **Shortest
 press** in milliseconds (0 by default: every tap counts). Above 0, sliding is
 ignored too, or a slow slide would pass as a long press; the switch then gives
@@ -162,12 +162,21 @@ short presses included.
 - **Accessibility.** Clicks from a screen reader, switch or keyboard are no
   touches and always work; while touch exploration is on the guard is off,
   since a double tap may arrive as a very short touch.
+- **Vibrate on touch** (`vibrate`, off by default) is the third value: a short
+  tick for every press that counts, when the finger lifts, so a scroll or an
+  ignored brush never vibrates. `TouchGuard` looks at the views right after the
+  lift: Android leaves one pressed only if it is about to click it. It uses
+  `performHapticFeedback`, which needs no permission but stays silent when touch
+  vibration is off in the phone's settings (the setting says so). SeniorNav's
+  bar vibrates for every press anyway. SeniorAlert's ringing screen does not
+  follow: it never waits for this app.
 - **Not covered:** the keyboard, Android's own dialogs, the notification shade
   and other apps; they are not our windows.
 - **The other Senior apps** read the setting from `LockProvider`
-  (`touch_ignore_sliding`, `touch_hold_ms`) and follow every change.
-- In `Store`, the backup (`"ignoreSliding"`, `"shortestPress"`; absent = off
-  and 0, out of range = malformed) and automation (`SET_TOUCH`).
+  (`touch_ignore_sliding`, `touch_hold_ms`, `touch_vibrate`) and follow every
+  change.
+- In `Store`, the backup (`"ignoreSliding"`, `"shortestPress"`, `"vibrate"`;
+  absent = off and 0, out of range = malformed) and automation (`SET_TOUCH`).
 
 ## Order
 
@@ -521,7 +530,7 @@ Automation apps (Trigly, Tasker) send `app.phueber.seniorlauncher.action.LOCK`
 / `UNLOCK` (extra `pin`), `SET_THEME` (extra `theme`), `SET_ICONS` (extra
 `style`: round or designed), `MESSAGES_TAP` (extra `action`: open,
 open_remove or remove), `SET_PAGING` (extra `mode`: buttons or swipe) and
-`SET_TOUCH` (extras `shortest_press` in ms, `ignore_sliding`: on or off) to
+`SET_TOUCH` (extras `shortest_press` in ms, `ignore_sliding` and `vibrate`: on or off) to
 `AutomationReceiver`. Broadcasts, not activities: nothing needs to appear on
 screen, and a broadcast from the background needs no overlay permission. The
 extras are strings because that is all such apps can send; `Automation` drops

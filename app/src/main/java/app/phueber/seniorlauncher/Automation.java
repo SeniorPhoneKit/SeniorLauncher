@@ -28,7 +28,8 @@ final class Automation {
     static final String SET_PAGING = PREFIX + "SET_PAGING";
     /**
      * Sets which touches count as a tap from extra {@link #EXTRA_SHORTEST_PRESS}
-     * (Touch.holdExtra), {@link #EXTRA_IGNORE_SLIDING} (Touch.slidingExtra) or both.
+     * (Touch.holdExtra), {@link #EXTRA_IGNORE_SLIDING} and {@link #EXTRA_VIBRATE}
+     * (Touch.onOffExtra), one or more.
      */
     static final String SET_TOUCH = PREFIX + "SET_TOUCH";
 
@@ -39,6 +40,7 @@ final class Automation {
     static final String EXTRA_MODE = "mode";
     static final String EXTRA_SHORTEST_PRESS = "shortest_press";
     static final String EXTRA_IGNORE_SLIDING = "ignore_sliding";
+    static final String EXTRA_VIBRATE = "vibrate";
 
     private Automation() {}
 

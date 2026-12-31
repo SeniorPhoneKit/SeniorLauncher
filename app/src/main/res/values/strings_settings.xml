@@ -16,7 +16,7 @@
     <string name="settings_paging_buttons">Buttons</string>
     <string name="settings_paging_swipe">Swipe</string>
     <string name="settings_touch">Touch</string>
-    <string name="settings_touch_explain">Against touching by accident. The other Senior apps follow.</string>
+    <string name="settings_touch_explain">How the phone reacts to fingers. The other Senior apps follow.</string>
     <string name="touch_sliding">Ignore sliding fingers</string>
     <string name="touch_sliding_included">On, as part of the shortest press.</string>
     <string name="touch_on">On</string>
@@ -25,6 +25,8 @@
     <string name="touch_hold_none">Shortest press: 0 ms, every tap counts</string>
     <string name="touch_shorter">− Shorter</string>
     <string name="touch_longer">+ Longer</string>
+    <string name="touch_vibrate">Vibrate on touch</string>
+    <string name="touch_vibrate_explain">A short buzz for every press that counts. If you feel nothing, turn on vibration for touch in the phone\'s settings.</string>
     <string name="touch_trial">Press here to try</string>
     <string name="touch_trial_counts">Last press: %1$d ms, counts</string>
     <string name="touch_trial_short">Last press: %1$d ms, too short</string>

@@ -93,15 +93,19 @@ public final class AutomationReceiver extends BroadcastReceiver {
                 String ms = intent.getStringExtra(Automation.EXTRA_SHORTEST_PRESS);
                 String slide = intent.getStringExtra(Automation.EXTRA_IGNORE_SLIDING);
                 Integer hold = Touch.holdExtra(ms);
-                Boolean ignore = Touch.slidingExtra(slide);
-                if ((ms == null && slide == null) || (ms != null && hold == null)
-                        || (slide != null && ignore == null)) {
-                    Log.w(TAG, "SET_TOUCH needs extra shortest_press (0 to 1000) and/or ignore_sliding (on or off)");
+                Boolean ignore = Touch.onOffExtra(slide);
+                String buzz = intent.getStringExtra(Automation.EXTRA_VIBRATE);
+                Boolean vibrate = Touch.onOffExtra(buzz);
+                if ((ms == null && slide == null && buzz == null) || (ms != null && hold == null)
+                        || (slide != null && ignore == null) || (buzz != null && vibrate == null)) {
+                    Log.w(TAG, "SET_TOUCH needs extra shortest_press (0 to 1000), ignore_sliding"
+                            + " and/or vibrate (on or off)");
                     break;
                 }
                 Touch.Setting touch = store.touch();
                 if (hold != null) touch = touch.withHold(hold);
                 if (ignore != null) touch = touch.withSliding(ignore);
+                if (vibrate != null) touch = touch.withVibrate(vibrate);
                 store.setTouch(touch);
                 break;
             }

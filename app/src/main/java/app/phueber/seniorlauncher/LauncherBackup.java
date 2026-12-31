@@ -45,7 +45,7 @@ import java.util.function.IntFunction;
  * "icons" is absent in files from before the setting; they load as ROUND.
  * "paging" likewise; they load as BUTTONS.
  * "ignoreSliding" and "shortestPress" (ms) are absent in files from before
- * the touch setting; they load as off and 0.
+ * the touch setting; they load as off and 0. "vibrate" likewise; off.
  * "notificationApps" is absent while none were ever chosen. "messagesTap" is absent
  * in older files; they load as OPEN. The lock and its PIN are never part of a backup.
  */
@@ -73,6 +73,7 @@ final class LauncherBackup {
         s.put("paging", paging.name());
         s.put("ignoreSliding", touch.slidingChoice());
         s.put("shortestPress", (long) touch.holdMs);
+        s.put("vibrate", touch.vibrate);
         if (notificationApps != null) s.put("notificationApps", new ArrayList<Object>(new TreeSet<>(notificationApps)));
         s.put("messagesTap", noteTap.name());
         List<Object> home = new ArrayList<>();
@@ -151,7 +152,7 @@ final class LauncherBackup {
         IconShape.Style icons = IconShape.parse(Backup.string(s, "icons", null));
         Paging.Mode paging = Paging.parse(Backup.string(s, "paging", null));
         Touch.Setting touch = new Touch.Setting(Backup.bool(s, "ignoreSliding", false),
-                Backup.number(s, "shortestPress", 0, 0, Touch.MAX_HOLD_MS));
+                Backup.number(s, "shortestPress", 0, 0, Touch.MAX_HOLD_MS), Backup.bool(s, "vibrate", false));
         NoteTap.Choice noteTap = NoteTap.parse(Backup.string(s, "messagesTap", null));
         Set<String> apps = null;
         if (s.get("notificationApps") != null) {

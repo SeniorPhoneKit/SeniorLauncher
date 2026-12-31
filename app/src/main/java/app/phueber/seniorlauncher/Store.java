@@ -41,6 +41,7 @@ public final class Store {
     /** Which touches count as a tap, in all Senior apps (Touch.Setting); absent means Normal. */
     private static final String K_TOUCH_SLIDING = "touch_ignore_sliding";
     private static final String K_TOUCH_HOLD = "touch_hold_ms";
+    private static final String K_TOUCH_VIBRATE = "touch_vibrate";
     /** The helper said no to turning the Flashlight tile into its button: do not ask again. */
     private static final String K_LIGHT_DECLINED = "light_declined";
 
@@ -195,6 +196,7 @@ public final class Store {
                 .putString(K_PAGING, paging.name())
                 .putBoolean(K_TOUCH_SLIDING, touch.slidingChoice())
                 .putInt(K_TOUCH_HOLD, touch.holdMs)
+                .putBoolean(K_TOUCH_VIBRATE, touch.vibrate)
                 .putBoolean(K_SEEDED, true);
         if (notificationApps == null) e.remove(K_NOTE_APPS);
         else e.putString(K_NOTE_APPS, joinPackages(notificationApps));
@@ -382,11 +384,13 @@ public final class Store {
     }
 
     public synchronized Touch.Setting touch() {
-        return new Touch.Setting(prefs.getBoolean(K_TOUCH_SLIDING, false), prefs.getInt(K_TOUCH_HOLD, 0));
+        return new Touch.Setting(prefs.getBoolean(K_TOUCH_SLIDING, false), prefs.getInt(K_TOUCH_HOLD, 0),
+                prefs.getBoolean(K_TOUCH_VIBRATE, false));
     }
 
     public synchronized void setTouch(Touch.Setting s) {
-        prefs.edit().putBoolean(K_TOUCH_SLIDING, s.slidingChoice()).putInt(K_TOUCH_HOLD, s.holdMs).commit();
+        prefs.edit().putBoolean(K_TOUCH_SLIDING, s.slidingChoice()).putInt(K_TOUCH_HOLD, s.holdMs)
+                .putBoolean(K_TOUCH_VIBRATE, s.vibrate).commit();
         LockProvider.notifyChanged(app); // the other apps follow
     }
 

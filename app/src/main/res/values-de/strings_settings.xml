@@ -16,7 +16,7 @@
     <string name="settings_paging_buttons">Tasten</string>
     <string name="settings_paging_swipe">Wischen</string>
     <string name="settings_touch">Berühren</string>
-    <string name="settings_touch_explain">Gegen versehentliches Berühren. Die anderen Senior-Apps richten sich danach.</string>
+    <string name="settings_touch_explain">Wie das Telefon auf Finger reagiert. Die anderen Senior-Apps richten sich danach.</string>
     <string name="touch_sliding">Streifende Finger ignorieren</string>
     <string name="touch_sliding_included">Ein, gehört zum kürzesten Druck.</string>
     <string name="touch_on">Ein</string>
@@ -25,6 +25,8 @@
     <string name="touch_hold_none">Kürzester Druck: 0 ms, jedes Tippen zählt</string>
     <string name="touch_shorter">− Kürzer</string>
     <string name="touch_longer">+ Länger</string>
+    <string name="touch_vibrate">Bei Berührung vibrieren</string>
+    <string name="touch_vibrate_explain">Ein kurzes Vibrieren bei jedem Druck, der zählt. Wenn Sie nichts spüren, schalten Sie in den Einstellungen des Telefons die Vibration bei Berührung ein.</string>
     <string name="touch_trial">Zum Ausprobieren hier drücken</string>
     <string name="touch_trial_counts">Letzter Druck: %1$d ms, zählt</string>
     <string name="touch_trial_short">Letzter Druck: %1$d ms, zu kurz</string>
